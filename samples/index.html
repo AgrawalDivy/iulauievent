@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Conclave — Design Directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0E2A52;--green:#0C4A2E;--gold:#B48A3C;--paper:#F5F2EA;--card:#FBF9F3;--ink:#1A2334;--muted:#5E6779;--hair:rgba(26,35,52,.15)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .serif{font-family:Fraunces,Georgia,serif}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+  a{color:inherit}
+  header{padding:66px 0 36px;border-bottom:1.5px solid var(--hair)}
+  header .mono{color:var(--gold)}
+  header h1{font-family:Fraunces,serif;font-weight:300;font-size:clamp(34px,6vw,68px);line-height:.98;margin:14px 0 16px;letter-spacing:-.01em}
+  header h1 em{font-style:italic;color:var(--navy)}
+  header p{font-size:18px;color:var(--muted);max-width:64ch}
+  .note{margin-top:22px;font-size:14px;color:var(--muted);background:var(--card);border:1px solid var(--hair);border-left:3px solid var(--gold);border-radius:3px;padding:14px 18px;max-width:78ch}
+  .note b{color:var(--ink)}
+  .setttl{display:flex;align-items:baseline;gap:16px;padding:54px 0 4px}
+  .setttl h2{font-family:Fraunces,serif;font-weight:400;font-size:28px}
+  .setttl .mono{color:var(--gold)} .setttl .line{flex:1;height:1px;background:var(--hair)}
+  .setsub{color:var(--muted);font-size:15px;max-width:70ch;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:26px 0 10px}
+  .card{border:1px solid var(--hair);border-radius:5px;overflow:hidden;background:var(--card);display:flex;flex-direction:column;transition:.25s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(26,35,52,.12)}
+  .card.navy:hover{border-color:var(--navy)} .card.greenc:hover{border-color:var(--green)}
+  .prev{position:relative;height:290px;overflow:hidden;border-bottom:1px solid var(--hair);background:#fff}
+  .prev iframe{position:absolute;top:0;left:0;width:1440px;height:1080px;border:0;transform:scale(.333);transform-origin:top left;pointer-events:none}
+  .prev a.cover{position:absolute;inset:0;z-index:2}
+  .pill{position:absolute;top:12px;left:12px;z-index:3;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;background:rgba(14,42,82,.9);color:#fff;padding:4px 9px;border-radius:3px}
+  .card.greenc .pill{background:rgba(12,74,46,.9)}
+  .meta{padding:20px 22px 24px}
+  .meta .mono{color:var(--gold)}
+  .meta h2{font-family:Fraunces,serif;font-weight:400;font-size:26px;margin:7px 0 6px}
+  .meta h2 b{font-weight:600;color:var(--navy)} .card.greenc .meta h2 b{color:var(--green)}
+  .meta .vibe{font-size:14px;color:var(--muted);margin-bottom:13px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+  .tag{font-size:11px;border:1px solid var(--hair);border-radius:3px;padding:4px 9px;color:var(--muted);background:var(--paper)}
+  .open{display:inline-block;background:var(--navy);color:#fff;padding:10px 22px;border-radius:4px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;transition:.2s}
+  .card.greenc .open{background:var(--green)} .open:hover{opacity:.88}
+  footer{border-top:1.5px solid var(--hair);padding:40px 0 70px;font-size:14px;color:var(--muted);margin-top:40px}
+  @media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="mono">AIU North Zone · Hosted by Integral University, Lucknow · 16–17 March 2027</div>
+  <h1 class="serif">AIU North Zone VC Meet 2026–27<br><em>— ten directions.</em></h1>
+  <p>Ten visual &amp; motion treatments for the event site. <b>Set B</b> is the navy + gold, real-photo style you shared, with heavy scroll zoom/slide effects. <b>Set A</b> is the earlier green/editorial exploration. Open any full-screen, scroll through, and tell me the winner — or mix.</p>
+  <div class="note"><b>Real event data (Set B):</b> directions 06–10 now carry the official details from the flyer — <b>AIU North Zone Vice Chancellor's Meet 2026–27</b>, 16–17 March 2027, convened by the Association of Indian Universities and hosted by Integral University, with the real accreditation strip and the three Relevant Officers (Prof. Furqan Qamar, Prof. Mohammed Haris Siddiqui, Dr. Vijendra Kumar). Genuine IUL campus photos, IU logo and NAAC badge are used throughout. Programme pillars remain indicative until you share the agenda; exact navy/gold is tuned to your reference.</div>
+</header>
+
+<main class="wrap">
+
+  <div class="setttl"><span class="mono">Set B · New</span><h2 class="serif">Navy &amp; Gold — real photography</h2><span class="line"></span></div>
+  <p class="setsub">Matches your reference: light-washed campus hero, pill nav, accreditation badges, stat card — each with a different “crazy” scroll mechanic (GSAP).</p>
+  <div class="grid">
+
+    <div class="card navy">
+      <div class="prev"><span class="pill">06</span><iframe src="06-citadel.html" title="Citadel" scrolling="no" loading="lazy"></iframe><a class="cover" href="06-citadel.html"></a></div>
+      <div class="meta"><div class="mono">Direction 06 · closest to your reference</div><h2 class="serif">The <b>Citadel</b></h2>
+        <div class="vibe">The reference, refined. Light campus-wash hero, pill nav, badges, stat card. Hero photo zooms &amp; drifts on scroll; stat card lifts in.</div>
+        <div class="tags"><span class="tag">Photo parallax-zoom</span><span class="tag">Stat card</span><span class="tag">Real campus</span><span class="tag">Fraunces serif</span></div>
+        <a class="open" href="06-citadel.html">Open full screen →</a></div>
+    </div>
+
+    <div class="card navy">
+      <div class="prev"><span class="pill">07</span><iframe src="07-accord.html" title="Accord" scrolling="no" loading="lazy"></iframe><a class="cover" href="07-accord.html"></a></div>
+      <div class="meta"><div class="mono">Direction 07 · most kinetic</div><h2 class="serif">The <b>Accord</b></h2>
+        <div class="vibe">Scroll goes <em>sideways</em>. The programme pillars are pinned horizontal panels that slide across as you scroll down. Big, bold, unexpected.</div>
+        <div class="tags"><span class="tag">Horizontal slide-scroll</span><span class="tag">Pinned panels</span><span class="tag">Giant numerals</span></div>
+        <a class="open" href="07-accord.html">Open full screen →</a></div>
+    </div>
+
+    <div class="card navy">
+      <div class="prev"><span class="pill">08</span><iframe src="08-summit.html" title="Summit" scrolling="no" loading="lazy"></iframe><a class="cover" href="08-summit.html"></a></div>
+      <div class="meta"><div class="mono">Direction 08 · most cinematic</div><h2 class="serif">The <b>Summit</b></h2>
+        <div class="vibe">Full-bleed campus photo the scroll <em>zooms through</em> — a camera push into the content. Dramatic, dark-to-light transition.</div>
+        <div class="tags"><span class="tag">Scroll zoom-through</span><span class="tag">Full-bleed</span><span class="tag">Pinned hero</span></div>
+        <a class="open" href="08-summit.html">Open full screen →</a></div>
+    </div>
+
+    <div class="card navy">
+      <div class="prev"><span class="pill">09</span><iframe src="09-meridian.html" title="Meridian" scrolling="no" loading="lazy"></iframe><a class="cover" href="09-meridian.html"></a></div>
+      <div class="meta"><div class="mono">Direction 09 · editorial split</div><h2 class="serif">The <b>Meridian</b></h2>
+        <div class="vibe">Split hero — text beside a tall campus photo. Clip-path wipe reveals, animated count-up stats. Balanced &amp; structured.</div>
+        <div class="tags"><span class="tag">Split hero</span><span class="tag">Clip-path reveals</span><span class="tag">Counting stats</span></div>
+        <a class="open" href="09-meridian.html">Open full screen →</a></div>
+    </div>
+
+    <div class="card navy">
+      <div class="prev"><span class="pill">10</span><iframe src="10-chronicle.html" title="Chronicle" scrolling="no" loading="lazy"></iframe><a class="cover" href="10-chronicle.html"></a></div>
+      <div class="meta"><div class="mono">Direction 10 · storytelling</div><h2 class="serif">The <b>Chronicle</b></h2>
+        <div class="vibe">Scrollytelling: a sticky campus image column swaps &amp; zooms between photos as the chapters of text scroll past. Immersive, narrative.</div>
+        <div class="tags"><span class="tag">Scrollytelling</span><span class="tag">Sticky image swap</span><span class="tag">Masthead hero</span></div>
+        <a class="open" href="10-chronicle.html">Open full screen →</a></div>
+    </div>
+
+    <div class="card" style="display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;border-style:dashed">
+      <div><div class="mono" style="color:var(--gold)">Next step</div>
+        <h2 class="serif" style="font-size:24px;margin:10px 0">Pick the winner.</h2>
+        <p style="font-size:14px;color:var(--muted);max-width:32ch;margin:0 auto">Name a direction (or mix — e.g. “06’s layout + 08’s zoom hero”) and I build it as the real React site with a full section set and the registration page.</p></div>
+    </div>
+
+  </div>
+
+  <div class="setttl"><span class="mono">Set A · earlier</span><h2 class="serif">Green &amp; Editorial exploration</h2><span class="line"></span></div>
+  <p class="setsub">The first round — placeholder monogram, warm green/gold, and <b>older placeholder copy</b> (not yet updated to the AIU Meet details). Kept only in case a tone or layout here appeals; say the word and I'll refresh any with the real data.</p>
+  <div class="grid">
+    <div class="card greenc"><div class="prev"><span class="pill">01</span><iframe src="01-senate.html" scrolling="no" loading="lazy"></iframe><a class="cover" href="01-senate.html"></a></div>
+      <div class="meta"><div class="mono">Direction 01</div><h2 class="serif">The <b>Senate</b></h2><div class="vibe">Heritage serif, gold hairlines, ceremonial.</div><a class="open" href="01-senate.html">Open →</a></div></div>
+    <div class="card greenc"><div class="prev"><span class="pill">02</span><iframe src="02-forum.html" scrolling="no" loading="lazy"></iframe><a class="cover" href="02-forum.html"></a></div>
+      <div class="meta"><div class="mono">Direction 02</div><h2 class="serif">The <b>Forum</b></h2><div class="vibe">Modern institutional, green blocks, grid.</div><a class="open" href="02-forum.html">Open →</a></div></div>
+    <div class="card greenc"><div class="prev"><span class="pill">03</span><iframe src="03-dispatch.html" scrolling="no" loading="lazy"></iframe><a class="cover" href="03-dispatch.html"></a></div>
+      <div class="meta"><div class="mono">Direction 03</div><h2 class="serif">The <b>Dispatch</b></h2><div class="vibe">Editorial magazine, columns, drop caps.</div><a class="open" href="03-dispatch.html">Open →</a></div></div>
+    <div class="card greenc"><div class="prev"><span class="pill">04</span><iframe src="04-horizon.html" scrolling="no" loading="lazy"></iframe><a class="cover" href="04-horizon.html"></a></div>
+      <div class="meta"><div class="mono">Direction 04</div><h2 class="serif">The <b>Horizon</b></h2><div class="vibe">Cinematic SVG scroll-zoom.</div><a class="open" href="04-horizon.html">Open →</a></div></div>
+    <div class="card greenc"><div class="prev"><span class="pill">05</span><iframe src="05-civic.html" scrolling="no" loading="lazy"></iframe><a class="cover" href="05-civic.html"></a></div>
+      <div class="meta"><div class="mono">Direction 05</div><h2 class="serif">The <b>Civic</b></h2><div class="vibe">Bold poster, color blocks, heavy type.</div><a class="open" href="05-civic.html">Open →</a></div></div>
+  </div>
+
+</main>
+
+<footer class="wrap">
+  AIU North Zone VC Meet 2026–27 · 10 design directions · Previews are live and scaled — click any card to open the full-screen page. Real IUL imagery &amp; event data in Set B.
+</footer>
+</body>
+</html>

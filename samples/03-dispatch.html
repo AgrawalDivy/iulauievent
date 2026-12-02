@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Conclave — Direction 03 · Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#124734; --green-deep:#0B3024; --gold:#A9802F; --rust:#9C4A2A;
+    --paper:#F6F2E9; --ink:#1C1A14; --muted:#6A6454; --hair:#1c1a14;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.55}
+  .serif{font-family:Fraunces,Georgia,serif}
+  .mono{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+  a{color:inherit;text-decoration:none}
+  .gold{color:var(--gold)}
+  .bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:14px 28px;background:rgba(246,242,233,.85);backdrop-filter:blur(8px);border-bottom:1.5px solid var(--hair);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+  .bar b{color:var(--green)} .bar a{color:var(--muted)}
+
+  /* masthead hero */
+  header.hero{padding:120px 0 60px;border-bottom:2px solid var(--hair)}
+  .mast{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--hair);padding-bottom:14px;margin-bottom:34px}
+  .mast .mono{color:var(--muted)}
+  h1.title{font-family:Fraunces,serif;font-weight:300;font-size:clamp(50px,13vw,180px);line-height:.86;letter-spacing:-.02em;margin:0}
+  h1.title em{font-style:italic;color:var(--green)}
+  .herogrid{display:grid;grid-template-columns:2.2fr 1fr;gap:50px;margin-top:40px;align-items:end}
+  .deck{font-family:Fraunces,serif;font-size:clamp(20px,2.6vw,30px);font-weight:300;line-height:1.35;max-width:22ch}
+  .herogrid aside{border-left:1.5px solid var(--hair);padding-left:26px}
+  .herogrid aside .mono{color:var(--gold);display:block;margin-bottom:4px}
+  .herogrid aside p{font-size:14px;color:var(--muted);margin-bottom:18px}
+  .cta{display:inline-block;margin-top:8px;border:1.5px solid var(--green);color:var(--green);padding:13px 26px;font-family:'IBM Plex Mono',monospace;
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+  .cta:hover{background:var(--green);color:var(--paper)}
+
+  .rv{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  section{padding:90px 0;border-bottom:1.5px solid var(--hair)}
+  .edhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px}
+  .edhead h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(28px,4vw,46px);letter-spacing:-.01em}
+  .edhead .mono{color:var(--muted)}
+
+  /* columns feature */
+  .cols{columns:2;column-gap:52px;column-rule:1px solid var(--hair)}
+  .cols p{break-inside:avoid;margin-bottom:16px;font-size:16px;color:#36322a}
+  .cols p:first-child::first-letter{font-family:Fraunces,serif;float:left;font-size:72px;line-height:.72;padding:6px 10px 0 0;color:var(--green);font-weight:400}
+
+  /* numbered pillars */
+  .plist{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--hair)}
+  .pitem{padding:30px 26px 34px;border-right:1.5px solid var(--hair)}.pitem:last-child{border-right:none}
+  .pitem .mono{color:var(--rust)} .pitem h3{font-family:Fraunces,serif;font-weight:400;font-size:24px;margin:16px 0 8px}
+  .pitem p{font-size:14px;color:var(--muted)}
+
+  /* program ledger */
+  .ledger .lrow{display:grid;grid-template-columns:90px 1fr 160px;gap:24px;padding:20px 0;border-top:1px solid var(--hair);align-items:baseline}
+  .ledger .lrow .mono{color:var(--green)}
+  .ledger h3{font-family:Fraunces,serif;font-weight:400;font-size:21px}
+  .ledger .who{font-size:13px;color:var(--muted);text-align:right}
+
+  .close{text-align:center;background:var(--green);color:var(--paper);border-bottom:none}
+  .close h2{font-family:Fraunces,serif;font-weight:300;font-size:clamp(36px,7vw,90px);line-height:.95}
+  .close h2 em{font-style:italic;color:var(--gold)}
+  .close .mono{color:var(--gold)} .close .cta{border-color:var(--gold);color:var(--paper);margin-top:30px}
+  .close .cta:hover{background:var(--gold);color:var(--green-deep)}
+  @media(max-width:820px){.herogrid,.plist{grid-template-columns:1fr}.cols{columns:1}.ledger .lrow{grid-template-columns:70px 1fr}.ledger .who{display:none}.pitem{border-right:none;border-bottom:1.5px solid var(--hair)}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>VC CONCLAVE 2026</b> · Direction 03</span><a href="index.html">← All directions</a></div>
+
+<header class="hero wrap">
+  <div class="mast"><span class="mono">Integral University — Lucknow</span><span class="mono">No. 01 / March MMXXVI</span></div>
+  <h1 class="title">Vice&nbsp;Chancellors'<br><em>Conclave</em></h1>
+  <div class="herogrid">
+    <p class="deck rv in">Two days in which the people who run Indian universities stop running them, and talk about where they are going.</p>
+    <aside class="rv in">
+      <span class="mono">When</span><p>13–14 March 2026</p>
+      <span class="mono">Where</span><p>Central Auditorium, IU</p>
+      <span class="mono">Registration</span><p>Open to delegates</p>
+      <a class="cta" href="#">Register →</a>
+    </aside>
+  </div>
+</header>
+
+<section class="wrap">
+  <div class="edhead rv"><h2>The brief</h2><span class="mono">§ About</span></div>
+  <div class="cols rv">
+    <p>Higher education in India is in the middle of its largest redesign in a generation, and the documents are written faster than they can be read. The Conclave exists to slow that down for two days.</p>
+    <p>Rather than a procession of keynotes, it is built as a set of working sessions — research funding, governance, access, the shape of the degree — each opened by a short provocation and then handed to the room.</p>
+    <p>Integral University hosts, but the agenda belongs to the table. What is said is meant to leave with the people who can act on it, not with a press release.</p>
+    <p>This is a dispatch from a field in motion. The point is not consensus; it is a sharper disagreement, held in good company.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="edhead rv"><h2>Four files</h2><span class="mono">§ Programme</span></div>
+  <div class="plist rv">
+    <div class="pitem"><span class="mono">File 01</span><h3>Research &amp; funding</h3><p>Building research economies inside public institutions.</p></div>
+    <div class="pitem"><span class="mono">File 02</span><h3>Governance</h3><p>Autonomy, accountability, the modern senate.</p></div>
+    <div class="pitem"><span class="mono">File 03</span><h3>Access at scale</h3><p>The next hundred million learners.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="edhead rv"><h2>Order of the day</h2><span class="mono">§ Day One</span></div>
+  <div class="ledger rv">
+    <div class="lrow"><span class="mono">09:30</span><h3>Opening address</h3><span class="who">Host · Integral University</span></div>
+    <div class="lrow"><span class="mono">11:00</span><h3>Research economies</h3><span class="who">Panel of four</span></div>
+    <div class="lrow"><span class="mono">14:00</span><h3>Governance &amp; autonomy</h3><span class="who">Roundtable</span></div>
+    <div class="lrow"><span class="mono">16:30</span><h3>Access at scale</h3><span class="who">Session</span></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap rv">
+    <span class="mono">Registration closes when the room is full</span>
+    <h2 class="serif" style="margin-top:18px">Pull up a <em>chair</em>.</h2>
+    <a class="cta" href="#">Register to Attend →</a>
+  </div>
+</section>
+
+<script>
+  const io=new IntersectionObserver((e)=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.15});
+  document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

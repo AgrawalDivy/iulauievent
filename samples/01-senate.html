@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Conclave — Direction 01 · Senate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0C4A2E; --green-deep:#073320; --gold:#B48A3C; --gold-soft:#C8A860;
+    --cream:#F7F2E7; --paper:#FBF8F0; --ink:#1A1710; --muted:#6B6355;
+    --hair:rgba(26,23,16,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .serif{font-family:Fraunces,Georgia,serif}
+  .label{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  a{color:inherit;text-decoration:none}
+
+  /* sample chrome */
+  .bar{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+    padding:14px 24px;background:rgba(251,248,240,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--hair);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .bar b{color:var(--green)}
+  .bar a{color:var(--muted)}
+
+  /* hero */
+  header.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+    position:relative;padding:120px 32px 80px;background:
+      radial-gradient(1200px 600px at 50% -10%, rgba(12,74,46,.06), transparent 60%),
+      var(--cream);
+    border-bottom:1px solid var(--hair)}
+  .rule{width:1px;height:64px;background:var(--gold);margin:0 auto}
+  .crest{width:92px;height:92px;border:1.5px solid var(--green);border-radius:4px;display:grid;place-items:center;margin:0 auto 26px;
+    font-family:Fraunces,serif;font-weight:600;font-size:34px;color:var(--green);letter-spacing:.02em;position:relative}
+  .crest::after{content:"";position:absolute;inset:7px;border:1px solid var(--gold);border-radius:2px}
+  h1.title{font-weight:300;font-size:clamp(42px,8vw,104px);line-height:.98;letter-spacing:-.01em;margin:22px 0 10px}
+  h1.title em{font-style:italic;color:var(--green)}
+  .sub{font-family:Fraunces,serif;font-size:clamp(16px,2.4vw,22px);color:var(--muted);max-width:620px;margin:0 auto}
+  .facts{display:flex;gap:40px;justify-content:center;flex-wrap:wrap;margin-top:40px;font-size:13px;letter-spacing:.06em}
+  .facts span{color:var(--muted)}.facts b{display:block;color:var(--ink);font-size:16px;margin-top:3px;font-weight:600}
+  .cta{display:inline-block;margin-top:46px;background:var(--green);color:var(--cream);padding:16px 38px;border-radius:3px;
+    font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;transition:.25s}
+  .cta:hover{background:var(--green-deep);letter-spacing:.22em}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  /* about */
+  section{padding:110px 0;border-bottom:1px solid var(--hair)}
+  .about{display:grid;grid-template-columns:1fr 1.2fr;gap:70px;align-items:start}
+  .about h2{font-weight:300;font-size:clamp(30px,4.5vw,52px);line-height:1.04;letter-spacing:-.01em}
+  .about p{font-size:17px;color:var(--muted);margin-top:18px;max-width:52ch}
+  .about .lead{font-family:Fraunces,serif;font-size:21px;color:var(--ink);line-height:1.5}
+
+  /* pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--hair);border-radius:4px;overflow:hidden}
+  .pillar{padding:38px 30px;border-right:1px solid var(--hair);background:var(--paper)}
+  .pillar:last-child{border-right:none}
+  .pillar .no{font-family:Fraunces,serif;font-size:40px;color:var(--gold);line-height:1}
+  .pillar h3{font-family:Fraunces,serif;font-weight:500;font-size:22px;margin:16px 0 8px}
+  .pillar p{font-size:14px;color:var(--muted)}
+  .sec-head{margin-bottom:46px}
+  .sec-head h2{font-weight:300;font-size:clamp(28px,4vw,46px);margin-top:10px;letter-spacing:-.01em}
+
+  /* speakers */
+  .spk{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .face{aspect-ratio:3/4;border-radius:4px;background:
+    linear-gradient(180deg,#e9e1cc,#d8cdb0);border:1px solid var(--hair);position:relative;overflow:hidden;display:grid;place-items:end;padding:16px}
+  .face span{font-family:Fraunces,serif;font-size:30px;color:var(--green);opacity:.5;position:absolute;top:14px;left:16px}
+  .face b{font-size:13px;color:var(--ink);font-weight:600;position:relative;z-index:2}
+  .face small{display:block;color:var(--muted);font-weight:400;font-size:11px;letter-spacing:.04em}
+
+  /* closing cta */
+  .close{text-align:center;background:var(--green);color:var(--cream);border:none}
+  .close h2{font-weight:300;font-size:clamp(34px,6vw,70px);color:var(--cream)}
+  .close h2 em{font-style:italic;color:var(--gold-soft)}
+  .close .cta{background:var(--gold);color:var(--green-deep)}
+  .close .cta:hover{background:var(--gold-soft)}
+  .close .label{color:var(--gold-soft)}
+
+  @media(max-width:760px){.about,.pillars,.spk{grid-template-columns:1fr}.pillar{border-right:none;border-bottom:1px solid var(--hair)}.facts{gap:24px}}
+</style>
+</head>
+<body>
+<div class="bar"><span><b>VC CONCLAVE 2026</b> · Direction 01</span><a href="index.html">← All directions</a></div>
+
+<header class="hero">
+  <div class="crest">IU</div>
+  <div class="label">Integral University · Lucknow</div>
+  <h1 class="title serif">Vice&nbsp;Chancellors'<br><em>Conclave</em> 2026</h1>
+  <div class="rule" style="margin-top:28px"></div>
+  <p class="sub" style="margin-top:28px">A convening of academic leadership on the future of the Indian university.</p>
+  <div class="facts">
+    <span>Dates<b>13–14 March 2026</b></span>
+    <span>Venue<b>Central Auditorium, IU</b></span>
+    <span>Format<b>By Invitation &amp; Open Delegate</b></span>
+  </div>
+  <a class="cta" href="#">Register to Attend</a>
+</header>
+
+<section class="wrap">
+  <div class="about rv">
+    <div><div class="label">About the Conclave</div>
+      <h2 class="serif">A roundtable of those who shape the academy.</h2></div>
+    <div>
+      <p class="lead">The Conclave gathers Vice Chancellors, provosts and senior academics from across the country for two days of candid dialogue — not ceremony.</p>
+      <p>Hosted by Integral University, the summit turns on a single question: what should the Indian university become in the decade ahead? Sessions move from research funding and NEP implementation to governance, access and the student of 2035.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head rv"><div class="label">Programme Pillars</div><h2 class="serif">Four conversations.</h2></div>
+  <div class="pillars rv">
+    <div class="pillar"><div class="no">01</div><h3>Research &amp; Funding</h3><p>Building world-class research economies inside public institutions.</p></div>
+    <div class="pillar"><div class="no">02</div><h3>Governance</h3><p>Autonomy, accountability and the modern academic senate.</p></div>
+    <div class="pillar"><div class="no">03</div><h3>Access &amp; Equity</h3><p>Scale without dilution — the next hundred million learners.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head rv"><div class="label">In Conversation</div><h2 class="serif">Voices at the table.</h2></div>
+  <div class="spk rv">
+    <div class="face"><span>01</span><b>Prof. A. Verma<small>Vice Chancellor</small></b></div>
+    <div class="face"><span>02</span><b>Dr. S. Nair<small>Provost</small></b></div>
+    <div class="face"><span>03</span><b>Prof. R. Khan<small>Dean, Research</small></b></div>
+    <div class="face"><span>04</span><b>Dr. M. Rao<small>Director</small></b></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <div class="rv"><div class="label">Seats are limited</div>
+    <h2 class="serif">Take your <em>place</em> at the Conclave.</h2>
+    <a class="cta" href="#" style="margin-top:34px">Register to Attend</a></div>
+  </div>
+</section>
+
+<script>
+  const io=new IntersectionObserver((e)=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.18});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

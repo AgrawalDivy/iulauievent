@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIU VC Meet 2026–27 — Direction 09 · Meridian</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#0E2A52;--navy-deep:#081B38;--gold:#C29A45;--gold-soft:#D8B868;--paper:#F5F2EA;--card:#FBFAF5;--ink:#15233D;--muted:#5E6A7E;--hair:rgba(14,42,82,.14)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+  .serif{font-family:Fraunces,Georgia,serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+  a{color:inherit;text-decoration:none}.label{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:14px 28px;background:rgba(245,242,234,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--hair)}
+  .brand{display:flex;align-items:center;gap:12px}.brand img{height:36px}.brand b{font-size:13px;color:var(--navy)}.brand span{display:block;font-size:10px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .pass{border:1.5px solid var(--gold);color:var(--navy);padding:9px 18px;border-radius:4px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:.2s}.pass:hover{background:var(--gold);color:#fff}
+
+  /* SPLIT HERO */
+  header.hero{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;padding-top:66px}
+  .hleft{display:flex;flex-direction:column;justify-content:center;padding:0 6vw}
+  .eyebrow{display:inline-flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--hair);border-radius:4px;padding:8px 16px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);font-weight:600;width:fit-content}
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .hleft h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(46px,6.5vw,96px);line-height:.92;color:var(--navy);letter-spacing:-.015em;margin:22px 0 0}
+  .hleft h1 em{font-style:italic;color:var(--gold);font-weight:300}
+  .hleft p{font-size:18px;color:#45506a;max-width:46ch;margin:22px 0 0}
+  .btns{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:16px 28px;border-radius:4px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;transition:.22s}
+  .btn.primary{background:var(--navy);color:#fff}.btn.primary:hover{background:var(--navy-deep)}.btn.ghost{background:var(--card);border:1px solid var(--hair);color:var(--navy)}
+  .hright{position:relative;overflow:hidden;background:var(--navy)}
+  .hright .img{position:absolute;inset:0;background:center/cover url('assets/campus1.jpeg');clip-path:inset(0 0 0 0);will-change:transform}
+  .hright .img::after{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(14,42,82,.25),rgba(14,42,82,.55))}
+  .hright .cap{position:absolute;left:34px;bottom:34px;z-index:2;color:#fff}
+  .hright .cap .label{color:var(--gold-soft)}.hright .cap h3{font-family:Fraunces,serif;font-weight:400;font-size:24px;margin-top:6px}
+
+  .rv{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+  /* clip reveal */
+  .clip{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.76,0,.24,1)}.clip.in{clip-path:inset(0 0 0 0)}
+
+  section{padding:120px 0}
+  .sec-head{text-align:center;margin-bottom:54px}.sec-head .label{color:var(--gold)}
+  .sec-head h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,5vw,56px);color:var(--navy);margin-top:12px}
+  .counts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}
+  .counts div{padding:46px 20px;text-align:center;border-right:1px solid var(--hair)}.counts div:last-child{border-right:none}
+  .counts b{font-family:Fraunces,serif;font-size:clamp(40px,6vw,72px);color:var(--navy);display:block;line-height:1}
+  .counts span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:10px;display:block}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--hair);border-radius:6px;overflow:hidden;background:var(--card)}
+  .pillar{padding:40px 32px;border-right:1px solid var(--hair)}.pillar:last-child{border-right:none}
+  .pillar .no{font-family:Fraunces,serif;font-size:42px;color:var(--gold)}.pillar h3{font-family:Fraunces,serif;font-weight:500;font-size:23px;color:var(--navy);margin:12px 0 8px}.pillar p{font-size:14px;color:var(--muted)}
+  .close{background:var(--navy);color:#fff;text-align:center;padding:120px 30px;position:relative;overflow:hidden}
+  .close::before{content:"";position:absolute;inset:0;background:center/cover url('assets/campus2.jpeg');opacity:.16}
+  .close .inner{position:relative;z-index:2}.close .label{color:var(--gold-soft)}.close h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,6vw,76px);margin:12px 0}.close h2 em{font-style:italic;color:var(--gold-soft)}
+  .close .btn{background:var(--gold);color:var(--navy-deep);display:inline-block;margin-top:14px}
+  .samplebar{position:fixed;bottom:0;left:0;right:0;z-index:70;background:var(--navy-deep);color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;display:flex;justify-content:space-between;padding:8px 20px}.samplebar a{color:var(--gold-soft)}
+  .accred{background:var(--navy);color:#fff}.accred-in{max-width:1240px;margin:0 auto;padding:14px 32px;text-align:center;font-size:12px;letter-spacing:.05em;opacity:.9}
+  .officers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .officer{border:1px solid var(--hair);border-radius:6px;padding:30px 26px;background:var(--card)}
+  .officer .role{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold)}
+  .officer h3{font-family:Fraunces,serif;font-weight:500;font-size:22px;color:var(--navy);margin:12px 0 10px}
+  .officer p{font-size:14px;color:var(--muted);line-height:1.75}.officer a{color:var(--navy);text-decoration:none}
+  @media(max-width:900px){header.hero{grid-template-columns:1fr}.hright{min-height:50vh}.counts,.pillars{grid-template-columns:repeat(2,1fr)}.pillar{border-bottom:1px solid var(--hair)}}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="brand"><img src="assets/iul-logo2.jpeg" alt="IU"><div><b>INTEGRAL UNIVERSITY</b><span>AIU North Zone VC Meet 2026–27</span></div></div>
+  <a class="pass" href="#">Register Pass →</a>
+</nav>
+
+<header class="hero">
+  <div class="hleft">
+    <div class="eyebrow"><span class="dot"></span> AIU North Zone · 16–17 March 2027 · Lucknow</div>
+    <h1>Vice Chancellor's<br><em>Meet 2026–27</em></h1>
+    <p>The North Zone Vice Chancellors' Meet of the Association of Indian Universities, hosted by Integral University, Lucknow.</p>
+    <div class="btns"><a class="btn primary" href="#">Accredit as Delegate →</a><a class="btn ghost" href="#">Program Agenda</a></div>
+  </div>
+  <div class="hright"><div class="img" id="himg" style="background-image:url('assets/campus1.jpeg')"></div>
+    <div class="cap"><div class="label">Host University</div><h3>Integral University, Lucknow</h3></div>
+  </div>
+</header>
+
+<div class="accred"><div class="accred-in">A+ NAAC · Association of Indian Universities · QS Asia 2026 · QS Sustainability 2026 · WURI Innovation · Times Higher Education · QS I-GAUGE Diamond · NABH 820-Bed Hospital · NABL Labs · NBA &amp; ICAR</div></div>
+
+<section class="wrap">
+  <div class="sec-head rv"><div class="label">By the Numbers</div><h2>The scale of the meridian.</h2></div>
+  <div class="counts rv">
+    <div><b>16–17</b><span>March 2027</span></div>
+    <div><b data-to="2" data-suf="">0</b><span>Days</span></div>
+    <div><b>A+</b><span>NAAC Accredited</span></div>
+    <div><b>AIU</b><span>North Zone Meet</span></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head rv"><div class="label">Programme Pillars</div><h2>Four chambers of debate.</h2></div>
+  <div class="pillars clip" id="clip1">
+    <div class="pillar"><div class="no">01</div><h3>Research &amp; Funding</h3><p>Research economies inside public institutions.</p></div>
+    <div class="pillar"><div class="no">02</div><h3>Governance</h3><p>Autonomy and the modern academic senate.</p></div>
+    <div class="pillar"><div class="no">03</div><h3>Access at Scale</h3><p>The next hundred million learners.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head rv"><div class="label">Contact · Relevant Officers</div><h2>Reach the organisers.</h2></div>
+  <div class="officers rv">
+    <div class="officer"><div class="role">Host University Vice Chancellor</div><h3>Prof. Furqan Qamar</h3><p>+91 98102 45019<br><a href="mailto:vc@iul.ac.in">vc@iul.ac.in</a></p></div>
+    <div class="officer"><div class="role">Host University Nodal Officer</div><h3>Prof. Mohammed Haris Siddiqui</h3><p>+91 94554 55786<br><a href="mailto:registrar@iul.ac.in">registrar@iul.ac.in</a></p></div>
+    <div class="officer"><div class="role">AIU Nodal Officer</div><h3>Dr. Vijendra Kumar</h3><p>+91 70420 49614<br><a href="mailto:meetings@aiu.ac.in">meetings@aiu.ac.in</a></p></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="inner rv"><div class="label">Registration open</div><h2 class="serif">Cross the <em>meridian</em>.</h2><a class="btn" href="#">Register to Attend →</a></div>
+</section>
+
+<div class="samplebar"><span>AIU VC MEET 2026–27 · Direction 09 — Meridian (split hero, clip reveals, counters)</span><a href="index.html">← All directions</a></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const io=new IntersectionObserver((e)=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.15});
+  document.querySelectorAll('.rv,.clip').forEach(el=>io.observe(el));
+  // count-up
+  const cio=new IntersectionObserver((es)=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+    e.target.querySelectorAll('b[data-to]').forEach(b=>{const to=+b.dataset.to,suf=b.dataset.suf||'';let s=null;
+      requestAnimationFrame(function st(t){s=s||t;const p=Math.min((t-s)/1400,1);b.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(st)})})}),{threshold:.4});
+  document.querySelectorAll('.counts').forEach(el=>cio.observe(el));
+  if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+    gsap.fromTo("#himg",{scale:1.25},{scale:1,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});}
+</script>
+</body>
+</html>

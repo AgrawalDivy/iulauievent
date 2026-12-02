@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Conclave — Direction 04 · Horizon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0C5438; --green-deep:#06321F; --gold:#CBA24C; --paper:#F3EFE6; --ink:#141D18; --muted:#5B685F; --hair:rgba(20,29,24,.14);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5;overflow-x:hidden}
+  .disp{font-family:Archivo,sans-serif}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 36px}
+  .label{font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  a{color:inherit;text-decoration:none}
+  .bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+    padding:16px 28px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;mix-blend-mode:difference;font-family:Archivo,sans-serif}
+  .bar a{color:#fff}
+
+  /* cinematic hero */
+  .stage{height:220vh;position:relative}
+  .pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center;background:var(--green-deep)}
+  .scene{position:absolute;inset:0;transform-origin:50% 58%;will-change:transform}
+  .scene svg{width:100%;height:100%;display:block}
+  .vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 40%,rgba(3,20,12,.55));pointer-events:none}
+  .herotext{position:relative;z-index:5;text-align:center;color:var(--paper);padding:0 24px;will-change:transform,opacity}
+  .herotext h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(44px,10vw,132px);line-height:.9;letter-spacing:-.03em;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+  .herotext h1 span{color:var(--gold)}
+  .herotext p{margin-top:18px;font-size:clamp(15px,2vw,20px);color:rgba(243,239,230,.88)}
+  .scrollcue{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:5;color:rgba(243,239,230,.7);font-family:Archivo;font-size:11px;letter-spacing:.24em;text-transform:uppercase}
+  .scrollcue::before{content:"";display:block;width:1px;height:40px;background:rgba(243,239,230,.5);margin:0 auto 10px;animation:drop 1.8s infinite}
+  @keyframes drop{0%,100%{transform:scaleY(.4);opacity:.3;transform-origin:top}50%{transform:scaleY(1);opacity:1;transform-origin:top}}
+
+  .rv{opacity:0;transform:translateY(30px);transition:.85s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  section{padding:120px 0;position:relative;z-index:2;background:var(--paper)}
+  .intro h2{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(30px,5.5vw,68px);line-height:1;letter-spacing:-.02em;max-width:16ch}
+  .intro h2 em{font-style:normal;color:var(--green)}
+  .intro p{font-size:19px;color:var(--muted);max-width:56ch;margin-top:24px}
+  .facts{display:flex;gap:0;margin-top:50px;border:1px solid var(--hair);border-radius:4px;overflow:hidden}
+  .facts div{flex:1;padding:28px 26px;border-right:1px solid var(--hair)}.facts div:last-child{border-right:none}
+  .facts b{font-family:Archivo;font-size:clamp(22px,3vw,34px);color:var(--green);display:block;font-weight:700}
+  .facts span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  /* image band with inner zoom on scroll */
+  .band{height:92vh;overflow:hidden;position:relative;display:grid;place-items:center;background:var(--green-deep)}
+  .band .zoomimg{position:absolute;inset:0;will-change:transform}
+  .band .zoomimg svg{width:100%;height:100%}
+  .band .cap{position:relative;z-index:3;color:var(--paper);text-align:center;padding:0 24px}
+  .band .cap h2{font-family:Archivo;font-weight:700;font-size:clamp(28px,5vw,60px);letter-spacing:-.02em}
+  .band .cap .label{color:var(--gold)}
+
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .p{border:1px solid var(--hair);border-radius:4px;padding:34px 28px;background:#fff;transition:.3s}
+  .p:hover{border-color:var(--green);transform:translateY(-4px)}
+  .p b{font-family:Archivo;font-size:40px;color:var(--gold)}.p h3{font-family:Archivo;font-size:22px;margin:12px 0 8px}.p p{font-size:14px;color:var(--muted)}
+
+  .close{background:var(--green);color:var(--paper);text-align:center}
+  .close h2{font-family:Archivo;font-weight:800;font-size:clamp(34px,7vw,88px);letter-spacing:-.02em;line-height:.95}
+  .close h2 span{color:var(--gold)}
+  .cta{display:inline-block;margin-top:30px;background:var(--gold);color:var(--green-deep);padding:17px 38px;border-radius:3px;font-family:Archivo;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:.22s}
+  .cta:hover{transform:translateY(-3px)}
+  .sec-head{margin-bottom:44px}.sec-head h2{font-family:Archivo;font-weight:700;font-size:clamp(26px,4vw,48px);margin-top:10px}
+  @media(max-width:820px){.facts{flex-direction:column}.facts div{border-right:none;border-bottom:1px solid var(--hair)}.pillars{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bar"><span>VC CONCLAVE 2026 · Direction 04</span><a href="index.html">← All directions</a></div>
+
+<!-- CINEMATIC SCROLL-ZOOM HERO -->
+<div class="stage">
+  <div class="pin">
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0a4a31"/><stop offset="1" stop-color="#063321"/>
+          </linearGradient>
+          <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0f6042"/><stop offset="1" stop-color="#0a4530"/>
+          </linearGradient>
+        </defs>
+        <rect width="1200" height="800" fill="url(#sky)"/>
+        <!-- stars/dots -->
+        <g fill="#cba24c" opacity=".5">
+          <circle cx="180" cy="120" r="2"/><circle cx="420" cy="80" r="1.5"/><circle cx="900" cy="140" r="2"/><circle cx="1040" cy="90" r="1.5"/><circle cx="640" cy="60" r="1.5"/>
+        </g>
+        <!-- campus silhouette: central dome + arcade (original vector) -->
+        <g fill="url(#bld)">
+          <rect x="120" y="470" width="200" height="330"/>
+          <rect x="880" y="470" width="200" height="330"/>
+          <rect x="430" y="400" width="340" height="400"/>
+          <path d="M430 400 Q600 250 770 400 Z"/>
+          <rect x="585" y="210" width="30" height="90"/>
+          <circle cx="600" cy="200" r="22"/>
+        </g>
+        <!-- arcade arches -->
+        <g fill="#063321">
+          <path d="M150 800 v-150 a40 40 0 0 1 80 0 v150 Z"/>
+          <path d="M260 800 v-150 a40 40 0 0 1 80 0 v150 Z"/>
+          <path d="M860 800 v-150 a40 40 0 0 1 80 0 v150 Z"/>
+          <path d="M970 800 v-150 a40 40 0 0 1 80 0 v150 Z"/>
+          <path d="M470 800 v-170 a60 60 0 0 1 120 0 v170 Z"/>
+          <path d="M610 800 v-170 a60 60 0 0 1 120 0 v170 Z"/>
+        </g>
+        <!-- windows glow -->
+        <g fill="#cba24c" opacity=".85">
+          <rect x="150" y="510" width="14" height="22"/><rect x="190" y="510" width="14" height="22"/><rect x="230" y="510" width="14" height="22"/>
+          <rect x="920" y="510" width="14" height="22"/><rect x="960" y="510" width="14" height="22"/><rect x="1000" y="510" width="14" height="22"/>
+        </g>
+      </svg>
+    </div>
+    <div class="vignette"></div>
+    <div class="herotext" id="herotext">
+      <div class="label">Integral University · Lucknow</div>
+      <h1>VICE CHANCELLORS'<br><span>CONCLAVE</span> 2026</h1>
+      <p>Scroll into the summit — 13–14 March 2026</p>
+    </div>
+    <div class="scrollcue" id="cue">Scroll</div>
+  </div>
+</div>
+
+<section class="wrap intro">
+  <div class="rv"><div class="label">The Convening Idea</div>
+  <h2>A summit built for <em>the people who decide.</em></h2>
+  <p>Two days hosted by Integral University, where Vice Chancellors and senior academics leave the podium behind and sit at one table to redraw the next decade of Indian higher education.</p></div>
+  <div class="facts rv">
+    <div><b>40+</b><span>Universities</span></div>
+    <div><b>24</b><span>Speakers</span></div>
+    <div><b>2</b><span>Days</span></div>
+    <div><b>6</b><span>Sessions</span></div>
+  </div>
+</section>
+
+<!-- inner-zoom image band -->
+<div class="band">
+  <div class="zoomimg" id="band2">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="1200" height="800" fill="#083a26"/>
+      <g stroke="#0d5a3c" stroke-width="2" opacity=".7">
+        <path d="M0 500 H1200 M0 600 H1200 M0 700 H1200"/>
+        <path d="M200 400 V800 M400 400 V800 M600 400 V800 M800 400 V800 M1000 400 V800"/>
+      </g>
+      <circle cx="600" cy="300" r="120" fill="none" stroke="#cba24c" stroke-width="2" opacity=".6"/>
+      <circle cx="600" cy="300" r="70" fill="none" stroke="#cba24c" stroke-width="1.5" opacity=".4"/>
+    </svg>
+  </div>
+  <div class="cap"><div class="label">Where it happens</div><h2>Central Auditorium, Integral University</h2></div>
+</div>
+
+<section class="wrap">
+  <div class="sec-head rv"><div class="label">Programme Pillars</div><h2>Four conversations.</h2></div>
+  <div class="pillars rv">
+    <div class="p"><b>01</b><h3>Research &amp; Funding</h3><p>Research economies inside public institutions.</p></div>
+    <div class="p"><b>02</b><h3>Governance</h3><p>Autonomy and the modern academic senate.</p></div>
+    <div class="p"><b>03</b><h3>Access at Scale</h3><p>The next hundred million learners.</p></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap rv">
+    <div class="label">Registration open</div>
+    <h2>Step <span>inside.</span></h2>
+    <a class="cta" href="#">Register to Attend</a>
+  </div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  const io=new IntersectionObserver((e)=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  if(window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    // zoom INTO the campus as you scroll — the signature "camera push"
+    gsap.to("#scene",{scale:3.1,ease:"none",scrollTrigger:{trigger:".stage",start:"top top",end:"bottom bottom",scrub:true}});
+    gsap.to("#herotext",{scale:1.35,opacity:0,ease:"none",scrollTrigger:{trigger:".stage",start:"top top",end:"60% bottom",scrub:true}});
+    gsap.to("#cue",{opacity:0,scrollTrigger:{trigger:".stage",start:"top top",end:"15% bottom",scrub:true}});
+    // inner band zoom
+    gsap.fromTo("#band2",{scale:1.25},{scale:1,ease:"none",scrollTrigger:{trigger:".band",start:"top bottom",end:"bottom top",scrub:true}});
+  }
+</script>
+</body>
+</html>

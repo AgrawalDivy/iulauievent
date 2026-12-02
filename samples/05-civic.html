@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VC Conclave — Direction 05 · Civic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0A5236; --green-deep:#063A26; --gd:#053020; --gold:#D4A73C; --gold-deep:#B8862A;
+    --paper:#F2EDE1; --ink:#14130E; --muted:#59564A; --hair:#14130e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.45;overflow-x:hidden}
+  .disp{font-family:Archivo,sans-serif}
+  .wrap{max-width:1300px;margin:0 auto;padding:0 32px}
+  .label{font-family:Archivo;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:700}
+  a{color:inherit;text-decoration:none}
+  .bar{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;
+    padding:14px 26px;background:var(--ink);color:var(--paper);font-family:Archivo;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+  .bar a{color:var(--gold)}
+
+  /* poster hero */
+  header.hero{min-height:100vh;background:var(--green);color:var(--paper);display:flex;flex-direction:column;justify-content:center;
+    padding:120px 0 40px;position:relative;overflow:hidden;border-bottom:6px solid var(--gold)}
+  header.hero::before{content:"";position:absolute;inset:0;background-image:
+    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:60px 60px}
+  .kicker{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,255,255,.25);padding-bottom:16px;position:relative}
+  .kicker .label{color:var(--gold)}
+  h1.title{font-family:Archivo;font-weight:900;font-size:clamp(58px,15vw,215px);line-height:.82;letter-spacing:-.04em;margin:30px 0;text-transform:uppercase;position:relative}
+  h1.title .o{color:transparent;-webkit-text-stroke:2px var(--gold)}
+  .hbottom{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;position:relative}
+  .hbottom p{max-width:38ch;font-size:18px;color:rgba(242,237,225,.9)}
+  .cta{display:inline-block;background:var(--gold);color:var(--gd);padding:18px 40px;font-family:Archivo;font-weight:800;font-size:14px;
+    letter-spacing:.12em;text-transform:uppercase;border:none;transition:.2s;border-radius:2px}
+  .cta:hover{background:var(--paper)}
+
+  /* marquee strip */
+  .strip{background:var(--gold);color:var(--gd);overflow:hidden;white-space:nowrap;padding:14px 0;border-bottom:3px solid var(--ink)}
+  .strip .t{display:inline-block;animation:sc 20s linear infinite;font-family:Archivo;font-weight:800;font-size:18px;letter-spacing:.02em;text-transform:uppercase}
+  .strip .t span{padding:0 24px}.strip .t i{font-style:normal}
+  @keyframes sc{to{transform:translateX(-50%)}}
+
+  .rv{opacity:0;transform:translateY(30px);transition:.75s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  section{padding:110px 0}
+  .big{font-family:Archivo;font-weight:800;font-size:clamp(34px,7vw,92px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
+  .big em{font-style:normal;color:var(--green)}
+  .about{display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:end}
+  .about p{font-size:19px;color:var(--muted)}
+
+  /* color-block pillars */
+  .pblocks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+  .pb{padding:40px 30px;border-radius:3px;min-height:260px;display:flex;flex-direction:column;justify-content:space-between}
+  .pb:nth-child(1){background:var(--green);color:var(--paper)}
+  .pb:nth-child(2){background:var(--ink);color:var(--paper)}
+  .pb:nth-child(3){background:var(--gold);color:var(--gd)}
+  .pb .no{font-family:Archivo;font-weight:900;font-size:64px;line-height:1;opacity:.9}
+  .pb h3{font-family:Archivo;font-weight:800;font-size:26px;text-transform:uppercase;margin-bottom:8px}
+  .pb p{font-size:14px;opacity:.85}
+
+  /* stats poster */
+  .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+  .poster{border:3px solid var(--ink);border-radius:3px;padding:26px 22px;text-align:left}
+  .poster b{font-family:Archivo;font-weight:900;font-size:clamp(40px,6vw,72px);line-height:.9;display:block;color:var(--green)}
+  .poster span{font-family:Archivo;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+  .close{background:var(--ink);color:var(--paper);text-align:center;border-top:6px solid var(--gold)}
+  .close h2{font-family:Archivo;font-weight:900;font-size:clamp(40px,9vw,140px);line-height:.85;text-transform:uppercase;letter-spacing:-.03em}
+  .close h2 .o{color:transparent;-webkit-text-stroke:2px var(--gold)}
+  .close .label{color:var(--gold)}
+  .sec-head{margin-bottom:40px}
+  @media(max-width:900px){.about{grid-template-columns:1fr}.pblocks,.posters{grid-template-columns:1fr}.posters{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="bar"><span>VC CONCLAVE 2026 · DIRECTION 05</span><a href="index.html">← All directions</a></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker"><span class="label">Integral University · Lucknow</span><span class="label">13—14 March 2026</span></div>
+    <h1 class="title">Vice<br>Chancellors'<br><span class="o">Conclave</span></h1>
+    <div class="hbottom">
+      <p>Two days. The people who run India's universities, in one room, deciding what comes next.</p>
+      <a class="cta" href="#">Register Now →</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="t">
+  <span>NEP 2020</span><i>★</i><span>RESEARCH FUNDING</span><i>★</i><span>GOVERNANCE</span><i>★</i><span>ACCESS &amp; EQUITY</span><i>★</i><span>THE STUDENT OF 2035</span><i>★</i>
+  <span>NEP 2020</span><i>★</i><span>RESEARCH FUNDING</span><i>★</i><span>GOVERNANCE</span><i>★</i><span>ACCESS &amp; EQUITY</span><i>★</i><span>THE STUDENT OF 2035</span><i>★</i>
+</div></div>
+
+<section class="wrap">
+  <div class="about rv">
+    <h2 class="big">Not a <em>ceremony.</em><br>A working table.</h2>
+    <p>Hosted by Integral University, the Conclave swaps keynotes for candid, structured sessions — the corridor conversation, moved to the centre of the room.</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head rv"><span class="label" style="color:var(--gold-deep)">Programme Pillars</span><h2 class="big" style="margin-top:8px">Four <em>fronts.</em></h2></div>
+  <div class="pblocks rv">
+    <div class="pb"><div class="no">01</div><div><h3>Research</h3><p>Building research economies inside public institutions.</p></div></div>
+    <div class="pb"><div class="no">02</div><div><h3>Governance</h3><p>Autonomy and the modern academic senate.</p></div></div>
+    <div class="pb"><div class="no">03</div><div><h3>Access</h3><p>The next hundred million learners.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="sec-head rv"><span class="label" style="color:var(--gold-deep)">The Scale</span><h2 class="big" style="margin-top:8px">A room with <em>weight.</em></h2></div>
+  <div class="posters rv">
+    <div class="poster"><b>40+</b><span>Universities</span></div>
+    <div class="poster"><b>24</b><span>Speakers</span></div>
+    <div class="poster"><b>02</b><span>Days</span></div>
+    <div class="poster"><b>06</b><span>Sessions</span></div>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap rv">
+    <span class="label">Seats are limited</span>
+    <h2>Take your<br><span class="o">place.</span></h2>
+    <a class="cta" href="#" style="margin-top:34px">Register Now →</a>
+  </div>
+</section>
+
+<script>
+  const io=new IntersectionObserver((e)=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
