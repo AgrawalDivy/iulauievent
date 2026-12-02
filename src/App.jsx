@@ -4,6 +4,8 @@ import { ReactLenis, useLenis } from '@studio-freight/react-lenis'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import gsap from 'gsap'
 import Preloader from './components/Preloader.jsx'
+import ScrollProgress from './components/ScrollProgress.jsx'
+import RegisterFab from './components/RegisterFab.jsx'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
@@ -46,6 +48,7 @@ export default function App() {
   return (
     <ReactLenis root options={{ lerp: 0.1, smoothWheel: true }}>
       <Preloader />
+      <ScrollProgress />
       <LenisGsapBridge />
       <ScrollToHash />
       <Navbar />
@@ -62,6 +65,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <RegisterFab />
     </ReactLenis>
   )
 }

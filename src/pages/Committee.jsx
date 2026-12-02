@@ -21,7 +21,7 @@ export default function Committee() {
       <PageHeader {...PAGES.committee} intro="The Meet is organised by Integral University in coordination with the Association of Indian Universities." />
 
       {/* patrons */}
-      <section className="py-20 md:py-24">
+      <section className="py-14 md:py-24">
         <div className="wrap">
           <Reveal className="mb-14">
             <div className="label text-gold">Patrons & Leadership</div>
@@ -63,7 +63,7 @@ export default function Committee() {
       </section>
 
       {/* relevant officers with contacts */}
-      <section className="bg-[#efece3] py-20 md:py-24">
+      <section className="bg-[#efece3] py-14 md:py-24">
         <div className="wrap">
           <Reveal className="mb-12">
             <div className="label text-gold">Relevant Officers</div>
@@ -95,7 +95,7 @@ export default function Committee() {
       </section>
 
       {/* sub-committees */}
-      <section className="py-20 md:py-24">
+      <section className="py-14 md:py-24">
         <div className="wrap">
           <Reveal className="mb-10">
             <div className="label text-gold">Sub-Committees</div>

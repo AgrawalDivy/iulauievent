@@ -16,6 +16,13 @@ export default function Preloader() {
   useEffect(() => {
     const html = document.documentElement
     const prevOverflow = html.style.overflow
+
+    // Respect reduced-motion: skip the intro animation entirely.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDone(true)
+      return
+    }
+
     html.style.overflow = 'hidden'
     window.scrollTo(0, 0)
 

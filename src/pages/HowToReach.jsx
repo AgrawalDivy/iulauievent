@@ -15,7 +15,7 @@ export default function HowToReach() {
       <Helmet><title>How to Reach · {EVENT.fullName}</title></Helmet>
       <PageHeader {...PAGES.venue} intro={`${VENUE.name}, ${VENUE.address}`} />
 
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="wrap grid gap-12 lg:grid-cols-[1fr_1fr]">
           {/* details */}
           <div>

@@ -14,7 +14,7 @@ export default function Contact() {
       <Helmet><title>Contact · {EVENT.fullName}</title></Helmet>
       <PageHeader {...PAGES.contact} intro="For any assistance regarding the Meet, reach out to the relevant officers below." />
 
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="wrap">
           <div className="grid gap-6 md:grid-cols-3">
             {COMMITTEE.map((c, i) => (

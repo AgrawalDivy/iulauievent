@@ -10,7 +10,7 @@ export default function Sponsorship() {
       <Helmet><title>Sponsorship · {EVENT.fullName}</title></Helmet>
       <PageHeader {...PAGES.sponsorship} intro={SPONSORSHIP.intro} />
 
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="wrap">
           <div className="grid items-stretch gap-6 lg:grid-cols-3">
             {SPONSORSHIP.tiers.map((t, i) => (

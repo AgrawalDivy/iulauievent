@@ -69,7 +69,7 @@ export default function Register() {
       </header>
 
       {done ? (
-        <section className="wrap py-24">
+        <section className="wrap py-14 md:py-24">
           <div className="mx-auto max-w-xl rounded-xl border border-gray-200 bg-white p-10 text-center shadow-sm">
             <CheckCircle2 className="mx-auto text-[#1a9c57]" size={52} />
             <h2 className="mt-5 font-serif text-[32px] text-navy">Registration received</h2>

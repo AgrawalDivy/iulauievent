@@ -11,7 +11,7 @@ export default function ImportantDates() {
       <Helmet><title>Important Dates · {EVENT.fullName}</title></Helmet>
       <PageHeader {...PAGES.dates} intro="Key milestones for the AIU North Zone Vice Chancellor's Meet 2026-27." />
 
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="wrap max-w-4xl">
           <Reveal className="overflow-hidden rounded-lg border border-[var(--hair)] bg-card">
             {DATES.map((d, i) => (

@@ -12,7 +12,7 @@ export default function About() {
       <PageHeader {...PAGES.about} intro={EVENT.tagline} />
 
       {/* Overview */}
-      <section className="border-b border-[var(--hair)] py-20 md:py-24">
+      <section className="border-b border-[var(--hair)] py-14 md:py-24">
         <div className="wrap max-w-[860px]">
           <Reveal>
             <div className="label text-gold">Overview</div>
@@ -31,7 +31,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="py-20 md:py-28">
+      <section className="py-14 md:py-28">
         <div className="wrap grid items-start gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <Reveal>
             <div className="label text-gold">The Convening Idea</div>
@@ -61,7 +61,7 @@ export default function About() {
       </section>
 
       {/* Programme pillars */}
-      <section id="programme" className="bg-[#efece3] py-20 md:py-28">
+      <section id="programme" className="bg-[#efece3] py-14 md:py-28">
         <div className="wrap">
           <Reveal className="mb-12 text-center">
             <div className="label text-gold">Programme Pillars</div>
@@ -82,7 +82,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="wrap py-20 text-center">
+      <section className="wrap py-14 md:py-20 text-center">
         <Reveal>
           <h2 className="font-serif text-[clamp(26px,4vw,44px)] text-navy">Be part of the conversation.</h2>
           <Link to="/register" className="btn-primary mt-7">Register to Attend <ArrowRight size={16} /></Link>
