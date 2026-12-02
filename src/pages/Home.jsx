@@ -118,7 +118,7 @@ export default function Home() {
 
       {/* ABOUT — editorial two-column with parallax image */}
       <section id="about" className="relative overflow-hidden py-24 md:py-32">
-        <PolkaCorner corner="tl" className="pointer-events-none absolute left-0 top-10 hidden lg:block" />
+        <PolkaCorner corner="tr" className="pointer-events-none absolute right-0 top-10 hidden lg:block" />
         <PolkaCorner corner="bl" cols={11} rows={11} gap={28} className="pointer-events-none absolute -bottom-2 left-0 hidden lg:block" />
         <div className="wrap relative grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
@@ -197,8 +197,10 @@ export default function Home() {
       </section>
 
       {/* PROGRAMME */}
-      <section id="programme" className="py-24 md:py-28">
-        <div className="wrap">
+      <section id="programme" className="relative overflow-hidden py-24 md:py-28">
+        <PolkaCorner corner="tr" className="pointer-events-none absolute right-0 top-10 hidden lg:block" />
+        <PolkaCorner corner="bl" className="pointer-events-none absolute bottom-6 left-0 hidden lg:block" />
+        <div className="wrap relative">
           <div className="flex flex-wrap items-end justify-between gap-6 border-b border-[var(--hair)] pb-8">
             <div>
               <div className="m-rise label text-gold">Programme</div>
@@ -209,7 +211,7 @@ export default function Home() {
 
           <div className="mt-12 grid gap-7 lg:grid-cols-2">
             {SCHEDULE.map((d) => (
-              <div key={d.day} className="m-rise overflow-hidden rounded-xl border border-[var(--hair)] bg-card">
+              <div key={d.day} className="m-rise overflow-hidden rounded-none border border-[var(--hair)] bg-card">
                 {/* day header */}
                 <div className="flex items-center justify-between gap-4 bg-navy px-7 py-5 text-white">
                   <div className="flex items-baseline gap-3">
@@ -253,7 +255,7 @@ export default function Home() {
           </div>
           <div className="grid gap-6 md:grid-cols-3">
             {COMMITTEE.map((c, i) => (
-              <div key={i} className="m-rise m-tilt flex h-full flex-col items-center rounded-lg border border-white/10 bg-[#0d1e3e] p-8 text-center shadow-[0_18px_40px_rgba(0,0,0,0.3)]">
+              <div key={i} className="m-rise m-tilt flex h-full flex-col items-center rounded-none border border-white/10 bg-[#0d1e3e] p-8 text-center shadow-[0_18px_40px_rgba(0,0,0,0.3)]">
                 <div className="h-28 w-28 overflow-hidden rounded-full bg-navy shadow-[0_10px_26px_rgba(0,0,0,0.35)] ring-2 ring-gold ring-offset-2 ring-offset-[#0d1e3e]">
                   {c.img ? (
                     <img src={c.img} alt={c.name} loading="lazy" className="h-full w-full object-cover object-top" />
@@ -275,8 +277,10 @@ export default function Home() {
       </section>
 
       {/* VENUE */}
-      <section id="venue" className="pt-12 pb-10 md:pt-14 md:pb-12">
-        <div className="wrap">
+      <section id="venue" className="relative overflow-hidden pt-12 pb-16 md:pt-14 md:pb-20">
+        <PolkaCorner corner="tr" className="pointer-events-none absolute right-0 top-6 hidden lg:block" />
+        <PolkaCorner corner="bl" className="pointer-events-none absolute bottom-4 left-0 hidden lg:block" />
+        <div className="wrap relative">
           <div className="mb-7 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--hair)] pb-5">
             <div>
               <div className="m-rise label text-gold">Venue &amp; Travel</div>
@@ -294,7 +298,7 @@ export default function Home() {
             {[{ icon: Plane, ...VENUE.airport }, { icon: Car, ...VENUE.road }, { icon: TrainFront, ...VENUE.rail }].map((m, i) => {
               const Icon = m.icon
               return (
-                <div key={i} className="group relative m-rise m-tilt h-full overflow-hidden rounded-xl border border-[var(--hair)] bg-card p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_52px_rgba(14,42,82,0.12)]">
+                <div key={i} className="group relative m-rise m-tilt h-full overflow-hidden rounded-none border border-[var(--hair)] bg-card p-8 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_26px_52px_rgba(14,42,82,0.12)]">
                   {/* gold top-bar reveal on hover */}
                   <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-gold to-gold-soft transition-transform duration-500 group-hover:scale-x-100" />
                   {/* faint index numeral */}
@@ -310,32 +314,17 @@ export default function Home() {
               )
             })}
           </div>
-        </div>
-      </section>
 
-      {/* LOCATION / MAP */}
-      <section id="contact" className="wrap pb-16">
-        <div className="m-rise mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="label text-gold">Location</div>
-            <h2 className="mt-3 font-serif text-[clamp(28px,4.5vw,50px)] font-normal leading-[1.02] text-navy">Find the venue.</h2>
+          {/* map */}
+          <div id="contact" className="m-rise mt-6 overflow-hidden rounded-xl border border-[var(--hair)] shadow-[0_18px_40px_rgba(14,42,82,0.1)]">
+            <iframe
+              title="Integral University location"
+              src={MAP_EMBED}
+              className="h-[380px] w-full md:h-[460px]"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
           </div>
-          <div className="flex items-start gap-3 text-right">
-            <div>
-              <div className="font-serif text-[20px] text-navy">{VENUE.name}</div>
-              <div className="text-[14px] text-muted">{VENUE.address}</div>
-            </div>
-            <MapPin className="mt-1 flex-shrink-0 text-gold" size={22} />
-          </div>
-        </div>
-        <div className="m-rise overflow-hidden rounded-xl border border-[var(--hair)] shadow-[0_18px_40px_rgba(14,42,82,0.1)]">
-          <iframe
-            title="Integral University location"
-            src={MAP_EMBED}
-            className="h-[380px] w-full md:h-[480px]"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
       </section>
     </div>
