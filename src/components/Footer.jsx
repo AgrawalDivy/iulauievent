@@ -89,7 +89,7 @@ export default function Footer() {
       <div className="mx-auto max-w-wrap px-8 py-10">
         {/* brand lockup */}
         <div className="flex items-center gap-4">
-          <img src="/assets/iul-logo-white.png" alt="Integral University" className="h-12 w-auto" />
+          <img src="/assets/iul-logo-white.png" alt="Integral University" className="h-20 w-auto max-w-[90vw] object-contain md:h-24" />
         </div>
 
         {/* link columns */}
