@@ -1,15 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 
-// First-load screen: logo reveals, a gold progress bar fills, then the
-// panel slides up to unveil the site. Shows once per full page load.
+// First-load screen: the university logo zooms in, a slim bar loads,
+// then the logo lifts up and the panel slides away to reveal the site.
+// Shows once per full page load.
 export default function Preloader() {
   const [done, setDone] = useState(false)
   const root = useRef(null)
   const logo = useRef(null)
   const sheen = useRef(null)
-  const caption = useRef(null)
   const bar = useRef(null)
+  const barWrap = useRef(null)
   const glow = useRef(null)
 
   useEffect(() => {
@@ -19,20 +20,31 @@ export default function Preloader() {
     window.scrollTo(0, 0)
 
     const tl = gsap.timeline({
-      defaults: { ease: 'power3.out' },
       onComplete: () => {
         html.style.overflow = prevOverflow
         setDone(true)
       },
     })
 
-    tl.from(logo.current, { opacity: 0, y: 22, scale: 0.9, duration: 0.9 })
-      .from(glow.current, { opacity: 0, scale: 0.6, duration: 0.9 }, '<')
-      .fromTo(sheen.current, { xPercent: -140 }, { xPercent: 140, duration: 0.9, ease: 'power2.inOut' }, '-=0.45')
-      .from(caption.current, { opacity: 0, y: 10, duration: 0.5 }, '-=0.4')
-      .fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power1.inOut' }, '-=0.7')
-      .to([logo.current, caption.current, bar.current.parentElement, glow.current], { opacity: 0, y: -14, duration: 0.4, ease: 'power2.in' }, '+=0.15')
-      .to(root.current, { yPercent: -100, duration: 0.8, ease: 'power4.inOut' }, '-=0.1')
+    tl
+      // logo ZOOMS IN (small -> slight overshoot -> settle) with glow
+      .from(glow.current, { opacity: 0, scale: 0.4, duration: 1, ease: 'power2.out' }, 0)
+      .fromTo(
+        logo.current,
+        { opacity: 0, scale: 0.45, filter: 'blur(6px)' },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 1.15, ease: 'back.out(1.6)' },
+        0,
+      )
+      // sheen sweep across the logo
+      .fromTo(sheen.current, { xPercent: -160 }, { xPercent: 160, duration: 0.9, ease: 'power2.inOut' }, 0.6)
+      // slim loading bar fills
+      .fromTo(bar.current, { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: 'power1.inOut' }, 0.35)
+      // logo LIFTS / MOVES up, bar fades
+      .to(barWrap.current, { opacity: 0, duration: 0.3 }, '+=0.15')
+      .to(glow.current, { opacity: 0, duration: 0.4 }, '<')
+      .to(logo.current, { y: -70, scale: 1.08, duration: 0.6, ease: 'power3.inOut' }, '<')
+      // panel slides away to reveal the site
+      .to(root.current, { yPercent: -100, duration: 0.85, ease: 'power4.inOut' }, '-=0.25')
 
     return () => {
       html.style.overflow = prevOverflow
@@ -48,34 +60,24 @@ export default function Preloader() {
       className="fixed inset-0 z-[200] flex flex-col items-center justify-center overflow-hidden bg-[#15233d]"
     >
       {/* soft gold glow behind the logo */}
-      <div
-        ref={glow}
-        className="pointer-events-none absolute h-72 w-72 rounded-full bg-gold/15 blur-3xl"
-      />
+      <div ref={glow} className="pointer-events-none absolute h-80 w-80 rounded-full bg-gold/15 blur-3xl" />
 
-      {/* logo with a sweeping sheen */}
+      {/* university logo (zooms in) with a sheen sweep */}
       <div className="relative overflow-hidden px-2">
         <img
           ref={logo}
           src="/assets/iul-logo-white.png"
           alt="Integral University"
-          className="relative z-10 h-16 w-auto md:h-20"
+          className="relative z-10 h-32 w-auto max-w-[90vw] object-contain will-change-transform md:h-44"
         />
         <span
           ref={sheen}
-          className="pointer-events-none absolute inset-y-0 z-20 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/40 to-transparent"
+          className="pointer-events-none absolute inset-y-0 z-20 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent"
         />
       </div>
 
-      <div
-        ref={caption}
-        className="mt-6 text-center text-[11px] font-semibold uppercase tracking-[0.28em] text-white/55"
-      >
-        AIU North Zone &middot; VC Meet 2026&ndash;27
-      </div>
-
-      {/* progress bar */}
-      <div className="mt-8 h-[2px] w-44 overflow-hidden rounded-full bg-white/10">
+      {/* slim loading bar */}
+      <div ref={barWrap} className="mt-10 h-[2px] w-48 overflow-hidden rounded-full bg-white/10">
         <div
           ref={bar}
           className="h-full w-full origin-left bg-gradient-to-r from-gold via-gold-soft to-gold-bright"
