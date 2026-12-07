@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Demo 03 · Interactive Campus Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0c1f3f;--gold:#c29a45;--gold-bright:#f5ce6b;--pearl:#f6f7f9;--ink:#15233d;--muted:#5e6a7e;--hair:rgba(14,42,82,.14);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--navy);color:#fff;min-height:100vh}
+  .back{position:fixed;top:18px;left:18px;z-index:30;font-size:13px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--hair);padding:8px 14px;border-radius:999px}
+  .wrap{max-width:1180px;margin:0 auto;padding:70px 20px 60px}
+  .head{text-align:center;margin-bottom:28px}
+  .head .k{font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  .head h1{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,46px);margin-top:10px}
+  .head p{color:rgba(255,255,255,.6);font-size:14px;margin-top:10px}
+
+  .mapwrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.12);box-shadow:0 30px 70px rgba(0,0,0,.4);line-height:0}
+  .mapwrap img{width:100%;height:auto;display:block}
+  .mapwrap::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,14,28,.15),rgba(6,14,28,.35));pointer-events:none}
+
+  .pin{position:absolute;transform:translate(-50%,-50%);z-index:5;width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;background:var(--gold);box-shadow:0 0 0 4px rgba(194,154,69,.3),0 4px 10px rgba(0,0,0,.4);display:grid;place-items:center;color:var(--navy);font-weight:800;font-size:13px;transition:transform .2s}
+  .pin:hover{transform:translate(-50%,-50%) scale(1.18)}
+  .pin.active{background:var(--gold-bright);box-shadow:0 0 0 6px rgba(245,206,107,.35),0 4px 14px rgba(0,0,0,.5)}
+  .pin::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);opacity:.6;animation:pulse 2s infinite}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}70%{transform:scale(1.9);opacity:0}100%{opacity:0}}
+
+  .panel{position:absolute;left:18px;bottom:18px;z-index:10;width:min(300px,70%);background:rgba(10,20,40,.92);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:18px;transform:translateY(10px);opacity:0;pointer-events:none;transition:.25s}
+  .panel.show{transform:translateY(0);opacity:1;pointer-events:auto}
+  .panel .cat{font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-bright)}
+  .panel h3{font-family:Fraunces,serif;font-weight:500;font-size:21px;margin:6px 0 8px}
+  .panel p{font-size:13px;color:rgba(255,255,255,.72);line-height:1.5}
+  .legend{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .legend button{font:inherit;cursor:pointer;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:12px;padding:8px 14px;border-radius:999px;transition:.2s}
+  .legend button:hover{border-color:var(--gold);color:var(--gold-bright)}
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; All demos</a>
+  <div class="wrap">
+    <div class="head">
+      <div class="k">The Host Campus</div>
+      <h1>Explore Integral University</h1>
+      <p>Tap a gold marker to learn about each block. (Demo uses the existing aerial photo; production would use a clean unlabeled render.)</p>
+    </div>
+
+    <div class="mapwrap" id="map">
+      <img src="../public/assets/campus-solar.jpg" alt="Aerial view of Integral University campus" />
+      <!-- pins positioned by % of image -->
+      <button class="pin" style="left:50%;top:27%" data-i="0">1</button>
+      <button class="pin" style="left:63%;top:17%" data-i="1">2</button>
+      <button class="pin" style="left:80%;top:43%" data-i="2">3</button>
+      <button class="pin" style="left:30%;top:54%" data-i="3">4</button>
+      <button class="pin" style="left:82%;top:72%" data-i="4">5</button>
+      <button class="pin" style="left:37%;top:15%" data-i="5">6</button>
+
+      <div class="panel" id="panel">
+        <div class="cat" id="p-cat"></div>
+        <h3 id="p-title"></h3>
+        <p id="p-text"></p>
+      </div>
+    </div>
+
+    <div class="legend" id="legend"></div>
+  </div>
+
+<script>
+  const places = [
+    {cat:"Academic",     title:"Central Library · Block C", text:"The university's central library and the tallest academic block at the heart of campus."},
+    {cat:"Residential",  title:"Boys Hostel",              text:"On-campus residential accommodation for delegates and students."},
+    {cat:"Academic",     title:"Academic Block D",         text:"Faculty of Engineering & IT classrooms and departmental offices."},
+    {cat:"Academic",     title:"Academic Block B",         text:"Solar-roofed teaching block — part of the campus green-energy grid."},
+    {cat:"Hospitality",  title:"Central Canteen",          text:"The main dining hall — networking lunches during the Meet are hosted here."},
+    {cat:"Residential",  title:"Girls Hostel",             text:"Secure on-campus residence with dedicated facilities."},
+  ];
+  const panel = document.getElementById('panel');
+  const pins = [...document.querySelectorAll('.pin')];
+  function select(i){
+    pins.forEach(p=>p.classList.toggle('active', +p.dataset.i===i));
+    document.getElementById('p-cat').textContent = places[i].cat;
+    document.getElementById('p-title').textContent = places[i].title;
+    document.getElementById('p-text').textContent = places[i].text;
+    panel.classList.add('show');
+  }
+  pins.forEach(p=>p.onclick=()=>select(+p.dataset.i));
+
+  // legend chips
+  const lg = document.getElementById('legend');
+  places.forEach((pl,i)=>{
+    const b=document.createElement('button');
+    b.textContent=(i+1)+' · '+pl.title.split(' · ')[0].split(' Block')[0];
+    b.onclick=()=>{select(i);document.getElementById('map').scrollIntoView({behavior:'smooth',block:'center'})};
+    lg.appendChild(b);
+  });
+  // open first by default
+  select(0);
+</script>
+</body>
+</html>

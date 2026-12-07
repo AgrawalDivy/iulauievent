@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Demo 05 · Flip Countdown + Progress</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0c1f3f;--navy2:#071631;--gold:#c29a45;--gold-bright:#f5ce6b;--pearl:#f6f7f9;--ink:#15233d;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--pearl);color:var(--ink)}
+  .back{position:fixed;top:18px;left:18px;z-index:30;font-size:13px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid rgba(14,42,82,.15);padding:8px 14px;border-radius:999px}
+
+  /* scroll progress bar */
+  #progress{position:fixed;top:0;left:0;height:4px;width:0;z-index:40;background:linear-gradient(90deg,var(--gold),var(--gold-bright))}
+
+  .filler{height:70vh;display:grid;place-items:center;text-align:center;color:#9aa3b2}
+  .filler span{font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+
+  section.cd{background:var(--navy);color:#fff;padding:90px 20px;text-align:center;position:relative;overflow:hidden}
+  section.cd::before{content:"";position:absolute;left:50%;top:0;width:520px;height:200px;transform:translateX(-50%);background:rgba(194,154,69,.08);filter:blur(60px);border-radius:50%}
+  .cd .k{font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);position:relative}
+  .cd h2{font-family:Fraunces,serif;font-weight:500;font-size:clamp(26px,4vw,40px);margin:12px 0 40px;position:relative}
+  .clock{display:inline-flex;gap:14px;position:relative}
+  @media(max-width:520px){.clock{gap:8px}}
+  .unit{display:flex;flex-direction:column;align-items:center;gap:12px}
+  .flip{position:relative;width:88px;height:96px;perspective:400px}
+  @media(max-width:520px){.flip{width:64px;height:76px}}
+  .flip .digits{width:100%;height:100%;border-radius:12px;background:linear-gradient(180deg,#13294f,var(--navy2));border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(34px,5vw,50px);color:#fff;overflow:hidden}
+  .flip .digits::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.4)}
+  .num-anim{display:inline-block;animation:drop .5s ease}
+  @keyframes drop{0%{transform:translateY(-55%);opacity:0}60%{transform:translateY(6%);opacity:1}100%{transform:translateY(0)}}
+  .unit .lbl{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+  .sep{align-self:flex-start;margin-top:26px;font-size:40px;color:var(--gold);font-weight:300}
+  .live{margin-top:36px;font-size:13px;color:var(--gold-bright);position:relative;min-height:18px}
+</style>
+</head>
+<body>
+  <div id="progress"></div>
+  <a class="back" href="index.html">&larr; All demos</a>
+
+  <div class="filler"><span>scroll &mdash; watch the gold bar at the very top &darr;</span></div>
+
+  <section class="cd">
+    <div class="k">Mark Your Calendar</div>
+    <h2>The Meet opens in</h2>
+    <div class="clock" id="clock">
+      <div class="unit"><div class="flip"><div class="digits" id="d">00</div></div><div class="lbl">Days</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="flip"><div class="digits" id="h">00</div></div><div class="lbl">Hours</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="flip"><div class="digits" id="m">00</div></div><div class="lbl">Minutes</div></div>
+      <div class="sep">:</div>
+      <div class="unit"><div class="flip"><div class="digits" id="s">00</div></div><div class="lbl">Seconds</div></div>
+    </div>
+    <div class="live" id="live"></div>
+  </section>
+
+  <div class="filler"><span>&uarr; the bar fills as you scroll the whole page</span></div>
+
+<script>
+  // --- scroll progress bar ---
+  const bar=document.getElementById('progress');
+  function onScroll(){
+    const h=document.documentElement;
+    const p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+    bar.style.width=(p*100)+'%';
+  }
+  document.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+  // --- countdown with drop animation on change ---
+  const target=new Date('2027-03-16T09:00:00+05:30').getTime();
+  const els={d:document.getElementById('d'),h:document.getElementById('h'),m:document.getElementById('m'),s:document.getElementById('s')};
+  const prev={};
+  function set(el,key,val){
+    const str=String(val).padStart(2,'0');
+    if(prev[key]===str) return; prev[key]=str;
+    el.innerHTML='<span class="num-anim">'+str+'</span>';
+  }
+  function tick(){
+    const now=Date.now(), diff=target-now;
+    if(diff<=0){
+      document.getElementById('clock').style.display='none';
+      document.getElementById('live').textContent='● The Meet is underway — welcome to Lucknow.';
+      return;
+    }
+    const sec=Math.floor(diff/1000);
+    set(els.d,'d',Math.floor(sec/86400));
+    set(els.h,'h',Math.floor(sec%86400/3600));
+    set(els.m,'m',Math.floor(sec%3600/60));
+    set(els.s,'s',sec%60);
+    document.getElementById('live').textContent='16–17 March 2027 · Integral University, Lucknow';
+    requestAnimationFrame(()=>setTimeout(tick,1000-(Date.now()%1000)));
+  }
+  tick();
+</script>
+</body>
+</html>

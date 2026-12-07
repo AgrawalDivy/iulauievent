@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Interactive Demos · AIU North Zone VC Meet 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0c1f3f;--navy2:#06142c;--gold:#c29a45;--gold-bright:#f5ce6b;--pearl:#f6f7f9;--ink:#15233d;--muted:#5e6a7e;--hair:rgba(14,42,82,.14);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;background:var(--pearl);color:var(--ink);-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header.hero{background:var(--navy);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+  header.hero::before{content:"";position:absolute;inset-x:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(194,154,69,.5),transparent)}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+  header.hero h1{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(30px,5vw,54px);line-height:.98;margin-top:14px;letter-spacing:-.02em}
+  header.hero p{margin-top:16px;max-width:560px;color:rgba(255,255,255,.75);font-size:15px;line-height:1.6}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;padding:56px 0}
+  a.card{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--hair);border-radius:14px;overflow:hidden;transition:transform .25s,box-shadow .25s}
+  a.card:hover{transform:translateY(-4px);box-shadow:0 26px 52px rgba(14,42,82,.12)}
+  .card .top{height:6px;background:linear-gradient(90deg,var(--gold),var(--gold-bright))}
+  .card .body{padding:24px}
+  .num{font-family:Archivo,sans-serif;font-weight:800;font-size:13px;color:var(--gold);letter-spacing:.1em}
+  .card h2{font-family:Fraunces,serif;font-weight:500;font-size:22px;color:var(--navy);margin:10px 0 8px}
+  .card p{font-size:14px;color:var(--muted);line-height:1.55}
+  .tag{display:inline-block;margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--navy);border:1px solid var(--hair);padding:5px 11px;border-radius:999px}
+  footer{padding:30px 0 60px;color:var(--muted);font-size:13px;text-align:center}
+</style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="kicker">Interactive Concepts</div>
+      <h1>Ideas for the Meet Site</h1>
+      <p>Five self-contained demos of interactions we could add to the AIU North Zone VC Meet 2026&ndash;27 site. Each opens on its own &mdash; click a card.</p>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="grid">
+      <a class="card" href="1-count-up-stats.html">
+        <div class="top"></div>
+        <div class="body">
+          <div class="num">01</div>
+          <h2>Animated Count-Up Stats</h2>
+          <p>Numbers tick up the moment the section scrolls into view &mdash; days, universities, sessions.</p>
+          <span class="tag">Quick win</span>
+        </div>
+      </a>
+      <a class="card" href="2-add-to-calendar.html">
+        <div class="top"></div>
+        <div class="body">
+          <div class="num">02</div>
+          <h2>Add to Calendar</h2>
+          <p>One click to download an .ics file or add the Meet straight to Google Calendar.</p>
+          <span class="tag">Most useful</span>
+        </div>
+      </a>
+      <a class="card" href="3-campus-map.html">
+        <div class="top"></div>
+        <div class="body">
+          <div class="num">03</div>
+          <h2>Interactive Campus Map</h2>
+          <p>Clickable hotspots on the aerial campus photo reveal each block with a tooltip.</p>
+          <span class="tag">High wow</span>
+        </div>
+      </a>
+      <a class="card" href="4-schedule-tabs.html">
+        <div class="top"></div>
+        <div class="body">
+          <div class="num">04</div>
+          <h2>Schedule Tabs &amp; Accordion</h2>
+          <p>Day 1 / Day 2 toggle with expandable sessions &mdash; far cleaner on mobile.</p>
+          <span class="tag">Better UX</span>
+        </div>
+      </a>
+      <a class="card" href="5-countdown-flip.html">
+        <div class="top"></div>
+        <div class="body">
+          <div class="num">05</div>
+          <h2>Flip Countdown + Progress</h2>
+          <p>Odometer-style countdown with a live scroll-progress bar across the top.</p>
+          <span class="tag">Polish</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <footer class="wrap">Demos &middot; open each file directly in a browser &middot; no build required</footer>
+</body>
+</html>

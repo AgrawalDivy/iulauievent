@@ -140,7 +140,7 @@ export default function Home() {
       </section>
 
       {/* AT A GLANCE */}
-      <section className="relative overflow-hidden bg-navy-deep text-white">
+      <section className="relative overflow-hidden bg-[#0c1f3f] text-white">
         {/* fine gold hairlines top & bottom + soft center glow */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
@@ -179,7 +179,7 @@ export default function Home() {
       </section>
 
       {/* WHY ATTEND */}
-      <section className="relative overflow-hidden bg-[#efece3] py-16 md:py-28">
+      <section className="relative overflow-hidden bg-paper py-16 md:py-28">
         <PolkaCorner corner="tr" className="pointer-events-none absolute right-0 top-10 hidden lg:block" />
         <PolkaCorner corner="bl" className="pointer-events-none absolute bottom-6 left-0 hidden lg:block" />
         <div className="wrap relative">
@@ -264,7 +264,7 @@ export default function Home() {
 
 
       {/* COMMITTEE / OFFICERS */}
-      <section id="committee" className="relative overflow-hidden bg-navy-deep py-14 md:py-16">
+      <section id="committee" className="relative overflow-hidden bg-[#0c1f3f] py-14 md:py-16">
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
         <div className="wrap relative">

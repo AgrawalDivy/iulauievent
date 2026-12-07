@@ -20,50 +20,73 @@ export default function Committee() {
       <Helmet><title>Committee · {EVENT.fullName}</title></Helmet>
       <PageHeader {...PAGES.committee} intro="The Meet is organised by Integral University in coordination with the Association of Indian Universities." />
 
-      {/* patrons */}
-      <section className="py-14 md:py-24">
-        <div className="wrap">
-          <Reveal className="mb-14">
-            <div className="label text-gold">Patrons & Leadership</div>
+      {/* patrons — hierarchy / org chart */}
+      <section className="overflow-hidden py-14 md:py-24">
+        <div className="wrap text-center">
+          <Reveal className="mb-12">
+            <div className="label text-gold">Patrons &amp; Leadership</div>
             <h2 className="mt-3 font-serif text-[clamp(28px,4vw,46px)] text-navy">Guiding the Meet.</h2>
-            <p className="mt-3 max-w-xl text-[14px] text-muted">The leadership of Integral University, the host institution.</p>
+            <p className="mx-auto mt-3 max-w-xl text-[14px] text-muted">The leadership of Integral University, the host institution.</p>
           </Reveal>
 
-          {PATRONS.map((group, gi) => (
-            <div key={gi} className="mb-14 last:mb-0">
-              <Reveal className="mb-6 flex items-center gap-4">
-                <span className="label whitespace-nowrap text-gold">{group.title}</span>
-                <span className="h-px flex-1 bg-[var(--hair)]" />
-              </Reveal>
-              <div className={`grid justify-items-center gap-x-6 gap-y-12 ${group.members.length === 1 ? 'grid-cols-1' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'}`}>
-                {group.members.map((m, mi) => {
-                  const chief = group.title === 'Chief Patron'
-                  return (
-                    <Reveal key={mi} delay={mi * 50} className="w-full">
-                      <div className="group mx-auto text-center">
-                        <div className={`relative mx-auto aspect-square overflow-hidden rounded-full bg-navy shadow-[0_14px_36px_rgba(14,42,82,0.16)] ring-1 ring-[var(--hair)] ${chief ? 'max-w-[220px]' : 'max-w-[190px]'}`}>
-                          {m.img ? (
-                            <img src={m.img} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
-                          ) : (
-                            <div className="grid h-full place-items-center bg-gradient-to-br from-navy to-navy-deep font-serif text-[44px] text-gold-bright">{initials(m.name)}</div>
-                          )}
-                        </div>
-                        <div className="mx-auto mt-5 max-w-[230px]">
-                          <div className="font-serif text-[19px] font-semibold text-navy">{m.name}</div>
-                          <div className="mt-1 text-[13px] font-medium text-gold">{m.office}</div>
-                        </div>
+          {(() => {
+            const chief = PATRONS.find((g) => g.title === 'Chief Patron')?.members[0]
+            const tiers = PATRONS.filter((g) => g.title !== 'Chief Patron')
+            return (
+              <>
+                {chief && (
+                  <Reveal>
+                    <div className="text-center">
+                      <span className="mx-auto mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-gold-bright to-gold px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-navy-deep shadow-[0_6px_16px_rgba(194,154,69,0.35)]">★ Chief Patron</span>
+                      <div className="relative mx-auto aspect-square w-52 overflow-hidden rounded-full bg-navy shadow-[0_20px_48px_rgba(14,42,82,0.26)] ring-2 ring-gold">
+                        {chief.img ? (
+                          <img src={chief.img} alt={chief.name} loading="lazy" className="h-full w-full object-cover object-top" />
+                        ) : (
+                          <div className="grid h-full place-items-center bg-gradient-to-br from-navy to-navy-deep font-serif text-[52px] text-gold-bright">{initials(chief.name)}</div>
+                        )}
+                      </div>
+                      <div className="mt-5 font-serif text-[22px] font-semibold text-navy">{chief.name}</div>
+                      <div className="mt-1 text-[13px] font-medium text-gold">{chief.office}</div>
+                    </div>
+                  </Reveal>
+                )}
+
+                {tiers.map((group) => (
+                  <div key={group.title}>
+                    <div className="mx-auto my-8 h-9 w-px bg-[var(--hair)]" />
+                    <Reveal className="relative mb-9">
+                      <span className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-[var(--hair)]" />
+                      <div className="flex justify-center">
+                        <span className="relative bg-paper px-4 text-[11px] font-bold uppercase tracking-[0.2em] text-gold">{group.title}</span>
                       </div>
                     </Reveal>
-                  )
-                })}
-              </div>
-            </div>
-          ))}
+                    <div className="flex flex-wrap justify-center gap-x-6 gap-y-10">
+                      {group.members.map((m, mi) => (
+                        <Reveal key={mi} delay={mi * 50} className="w-[172px]">
+                          <div className="group text-center">
+                            <div className="relative mx-auto aspect-square w-36 overflow-hidden rounded-full bg-navy shadow-[0_12px_30px_rgba(14,42,82,0.16)] ring-1 ring-[var(--hair)] transition duration-300 group-hover:-translate-y-1 group-hover:ring-gold">
+                              {m.img ? (
+                                <img src={m.img} alt={m.name} loading="lazy" className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
+                              ) : (
+                                <div className="grid h-full place-items-center bg-gradient-to-br from-navy to-navy-deep font-serif text-[36px] text-gold-bright">{initials(m.name)}</div>
+                              )}
+                            </div>
+                            <div className="mt-3 font-serif text-[15.5px] font-semibold leading-tight text-navy">{m.name}</div>
+                            <div className="mt-1 text-[12px] text-gold">{m.office}</div>
+                          </div>
+                        </Reveal>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </>
+            )
+          })()}
         </div>
       </section>
 
       {/* relevant officers with contacts */}
-      <section className="bg-[#efece3] py-14 md:py-24">
+      <section className="bg-paper py-14 md:py-24">
         <div className="wrap">
           <Reveal className="mb-12">
             <div className="label text-gold">Relevant Officers</div>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Demo 02 · Add to Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0c1f3f;--gold:#c29a45;--gold-bright:#f5ce6b;--pearl:#f6f7f9;--ink:#15233d;--muted:#5e6a7e;--hair:rgba(14,42,82,.14);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--pearl);color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:60px 20px}
+  .back{position:fixed;top:18px;left:18px;font-size:13px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--hair);padding:8px 14px;border-radius:999px}
+  .card{width:100%;max-width:440px;background:#fff;border:1px solid var(--hair);border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(15,23,42,.08)}
+  .banner{background:linear-gradient(135deg,#0f172a,#1e1b4b 55%,#312e81);color:#fff;padding:34px 28px;text-align:center;position:relative}
+  .banner .pill{display:inline-flex;gap:7px;align-items:center;border:1px solid rgba(217,119,6,.4);background:rgba(217,119,6,.15);color:var(--gold-bright);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+  .banner .pill .dot{width:6px;height:6px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 8px var(--gold-bright)}
+  .banner h1{font-family:Archivo,sans-serif;font-weight:900;text-transform:uppercase;font-size:34px;margin-top:16px;letter-spacing:-.01em}
+  .banner .sub{margin-top:12px;font-size:12.5px;color:rgba(255,255,255,.85)}
+  .meta{padding:24px 28px;display:grid;gap:14px}
+  .meta .r{display:flex;gap:12px;align-items:flex-start;font-size:14px}
+  .meta .r .ic{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;background:#eff6ff;color:#3b82f6;font-size:16px}
+  .meta .r .ic.g{background:#fef3c7;color:#b45309}
+  .meta .r b{display:block;color:var(--ink)}
+  .meta .r span{color:var(--muted);font-size:12.5px}
+  .actions{padding:4px 28px 28px;display:grid;gap:10px}
+  button,a.btn{font:inherit;cursor:pointer;border:none;border-radius:10px;padding:14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;transition:.2s}
+  .primary{background:var(--navy);color:#fff}.primary:hover{background:#13294f}
+  .ghost{background:#fff;color:var(--navy);border:1px solid var(--hair)}.ghost:hover{border-color:var(--navy)}
+  .gcal{background:var(--gold);color:var(--navy)}.gcal:hover{background:var(--gold-bright)}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.3s}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; All demos</a>
+
+  <div class="card">
+    <div class="banner">
+      <span class="pill"><span class="dot"></span> North Zone Meet</span>
+      <h1>VC Meet 2027</h1>
+      <div class="sub">AIU North Zone &middot; Vice Chancellors&rsquo; Meet</div>
+    </div>
+    <div class="meta">
+      <div class="r"><span class="ic">📅</span><div><b>16&ndash;17 March 2027</b><span>09:00 IST onwards</span></div></div>
+      <div class="r"><span class="ic g">📍</span><div><b>Integral University, Lucknow</b><span>Kursi Road, Uttar Pradesh &mdash; 226026</span></div></div>
+    </div>
+    <div class="actions">
+      <a class="btn gcal" id="gcal" target="_blank" rel="noopener">➕ Add to Google Calendar</a>
+      <button class="primary" id="ics">⬇ Download .ics file</button>
+      <button class="ghost" id="outlook">Outlook / Office 365</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Calendar file downloaded ✓</div>
+
+<script>
+  // Event definition
+  const ev = {
+    title: "AIU North Zone VC Meet 2026–27",
+    desc: "The North Zone Vice Chancellors' Meet of the Association of Indian Universities, hosted by Integral University, Lucknow.",
+    location: "Integral University, Kursi Road, Lucknow, Uttar Pradesh 226026",
+    start: "20270316T093000", // local IST
+    end:   "20270317T170000",
+  };
+
+  // ----- Google Calendar link -----
+  const g = new URL("https://calendar.google.com/calendar/render");
+  g.searchParams.set("action","TEMPLATE");
+  g.searchParams.set("text",ev.title);
+  g.searchParams.set("details",ev.desc);
+  g.searchParams.set("location",ev.location);
+  g.searchParams.set("dates",ev.start+"/"+ev.end);
+  g.searchParams.set("ctz","Asia/Kolkata");
+  document.getElementById('gcal').href = g.toString();
+
+  // ----- .ics generation -----
+  function icsBlob(){
+    const stamp = new Date().toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+    const ics = [
+      "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//AIU North Zone//VC Meet//EN","CALSCALE:GREGORIAN",
+      "BEGIN:VTIMEZONE","TZID:Asia/Kolkata",
+      "BEGIN:STANDARD","DTSTART:19700101T000000","TZOFFSETFROM:+0530","TZOFFSETTO:+0530","TZNAME:IST","END:STANDARD",
+      "END:VTIMEZONE",
+      "BEGIN:VEVENT",
+      "UID:vcmeet2027@iul.ac.in",
+      "DTSTAMP:"+stamp,
+      "DTSTART;TZID=Asia/Kolkata:"+ev.start,
+      "DTEND;TZID=Asia/Kolkata:"+ev.end,
+      "SUMMARY:"+ev.title,
+      "DESCRIPTION:"+ev.desc,
+      "LOCATION:"+ev.location,
+      "END:VEVENT","END:VCALENDAR"
+    ].join("\r\n");
+    return new Blob([ics],{type:"text/calendar;charset=utf-8"});
+  }
+  function download(){
+    const url = URL.createObjectURL(icsBlob());
+    const a = document.createElement('a');
+    a.href = url; a.download = "VC-Meet-2027.ics";
+    document.body.appendChild(a); a.click(); a.remove();
+    URL.revokeObjectURL(url);
+    const t = document.getElementById('toast'); t.classList.add('show');
+    setTimeout(()=>t.classList.remove('show'),2200);
+  }
+  document.getElementById('ics').onclick = download;
+  document.getElementById('outlook').onclick = download; // same .ics works for Outlook
+</script>
+</body>
+</html>

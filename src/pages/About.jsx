@@ -61,7 +61,7 @@ export default function About() {
       </section>
 
       {/* Programme pillars */}
-      <section id="programme" className="bg-[#efece3] py-14 md:py-28">
+      <section id="programme" className="bg-paper py-14 md:py-28">
         <div className="wrap">
           <Reveal className="mb-12 text-center">
             <div className="label text-gold">Programme Pillars</div>

@@ -93,7 +93,7 @@ export default function Navbar() {
           )}
           <Link
             to="/register"
-            className="ml-3 inline-flex items-center gap-2 rounded-sharp bg-gold px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-navy-deep transition hover:-translate-y-px hover:bg-gold-soft"
+            className="ml-3 inline-flex items-center gap-2 rounded-sharp bg-[#e6b42c] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-navy-deep transition hover:-translate-y-px hover:bg-[#f0c140]"
           >
             Register Pass <ArrowRight size={14} />
           </Link>
@@ -131,7 +131,7 @@ export default function Navbar() {
             )}
             <Link
               to="/register"
-              className="mt-4 inline-flex items-center justify-center gap-2 rounded-sharp bg-gold px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.08em] text-navy-deep"
+              className="mt-4 inline-flex items-center justify-center gap-2 rounded-sharp bg-[#e6b42c] px-5 py-3.5 text-[13px] font-bold uppercase tracking-[0.08em] text-navy-deep"
             >
               Register Pass <ArrowRight size={15} />
             </Link>

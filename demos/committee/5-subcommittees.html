@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Committee · Sub-Committees Reimagined</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0c1f3f;--navy2:#06142c;--gold:#c29a45;--gold-bright:#f5ce6b;--pearl:#f6f7f9;--ink:#15233d;--muted:#5e6a7e;--hair:rgba(14,42,82,.14);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--pearl);color:var(--ink)}
+  .back{position:fixed;top:18px;left:18px;z-index:60;font-size:13px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--hair);padding:8px 14px;border-radius:999px}
+  .wrap{max-width:1040px;margin:0 auto;padding:70px 24px 90px}
+  .label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(26px,4vw,42px);color:var(--navy);margin-top:8px}
+  .hint{margin-top:8px;color:var(--muted);font-size:14px;max-width:560px}
+
+  .grid{margin-top:34px;display:grid;grid-template-columns:1fr;gap:18px}
+  @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{position:relative;background:#fff;border:1px solid var(--hair);border-radius:14px;padding:24px;overflow:hidden;transition:.25s}
+  .card::before{content:"";position:absolute;inset-x:0;top:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-bright));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 22px 48px rgba(14,42,82,.1)}
+  .card:hover::before{transform:scaleX(1)}
+  .ic{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--navy),var(--navy2));color:var(--gold-bright);box-shadow:0 8px 20px rgba(14,42,82,.18)}
+  .no{position:absolute;top:22px;right:24px;font-family:Archivo,sans-serif;font-weight:800;font-size:30px;color:rgba(14,42,82,.08)}
+  .card h3{font-family:Fraunces,serif;font-size:19px;color:var(--navy);margin-top:18px;line-height:1.25}
+  .card .conv{margin-top:14px;border-top:1px solid var(--hair);padding-top:12px;font-size:13px}
+  .conv .cl{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .conv .cn{margin-top:3px;color:var(--ink);font-weight:600}
+  .conv.tba .cn{color:var(--muted);font-weight:500;font-style:italic}
+  .pending{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:11px;color:var(--gold);border:1px dashed var(--gold);border-radius:999px;padding:4px 10px}
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; Concepts</a>
+  <div class="wrap">
+    <div class="label">Sub-Committees</div>
+    <h1>Working groups.</h1>
+    <p class="hint">Each group carries an icon, a named convener where confirmed, and a clear pending state where members are still to be announced.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+
+<script>
+  const SUBS=[
+    {t:"Registration, Kit & Certificates", icon:"🎫", conv:"To be announced", tba:true},
+    {t:"Transport & Accommodation",        icon:"🚌", conv:"To be announced", tba:true},
+    {t:"Technical Sessions & Programme",    icon:"🎤", conv:"To be announced", tba:true},
+    {t:"Media, Documentation & Web",        icon:"📷", conv:"To be announced", tba:true},
+    {t:"Catering & Refreshment",            icon:"🍽️", conv:"To be announced", tba:true},
+    {t:"Stage, Logistics & Hospitality",    icon:"🎪", conv:"To be announced", tba:true},
+  ];
+  document.getElementById('grid').innerHTML=SUBS.map((s,i)=>
+    '<div class="card"><span class="no">'+String(i+1).padStart(2,'0')+'</span><div class="ic">'+s.icon+'</div><h3>'+s.t+'</h3>'+
+    '<div class="conv'+(s.tba?' tba':'')+'"><div class="cl">Convener</div><div class="cn">'+s.conv+'</div></div>'+
+    (s.tba?'<span class="pending">● Members to be announced</span>':'')+
+    '</div>'
+  ).join('');
+</script>
+</body>
+</html>

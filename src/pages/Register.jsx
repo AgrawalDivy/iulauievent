@@ -7,7 +7,7 @@ import { EVENT, REGISTRATION, DESIGNATIONS, STATES, OFFICERS } from '../lib/even
 const EMPTY = {
   title: 'Mr.', fullName: '', gender: '', email: '', designation: '', department: '',
   institution: '', whatsapp: '', country: 'India', state: 'Uttar Pradesh', city: '',
-  category: '', consent: false,
+  category: 'officer', consent: false,
 }
 
 const initials = (name) =>
@@ -52,10 +52,9 @@ export default function Register() {
       <header
         className="border-b border-gray-200 pt-28 pb-7"
         style={{
-          background: '#e9e9ec',
-          backgroundImage:
-            'linear-gradient(135deg, rgba(255,255,255,.55) 25%, transparent 25%), linear-gradient(225deg, rgba(0,0,0,.035) 25%, transparent 25%), linear-gradient(45deg, rgba(0,0,0,.025) 25%, transparent 25%)',
-          backgroundSize: '30px 30px',
+          backgroundImage: "url('/assets/texture-bw.png')",
+          backgroundRepeat: 'repeat',
+          backgroundPosition: 'center center',
         }}
       >
         <div className="wrap flex items-center justify-between">
@@ -88,7 +87,7 @@ export default function Register() {
           <div className="grid gap-10 lg:grid-cols-2">
 
             {/* ───── LEFT: info card ───── */}
-            <aside className="h-fit overflow-hidden rounded-xl border border-gray-200 bg-white shadow-[0_12px_40px_rgba(0,0,0,0.06)]">
+            <aside className="h-fit overflow-hidden rounded-2xl border border-[#cbd5e1] bg-white shadow-[0_12px_35px_rgba(15,23,42,0.08)]">
               <div className="flex items-start justify-between gap-4 px-6 pt-5 pb-4">
                 <div>
                   <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-gray-400">Hosted By</div>
@@ -101,15 +100,15 @@ export default function Register() {
               </div>
 
               {/* banner */}
-              <div className="relative mx-5 overflow-hidden rounded-lg bg-[#171746] px-6 py-7 text-center text-white">
-                <div className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px)', backgroundSize: '24px 24px' }} />
+              <div className="relative mx-5 overflow-hidden rounded-xl bg-[linear-gradient(135deg,#0f172a_0%,#1e1b4b_50%,#312e81_100%)] px-6 py-9 text-center text-white">
+                <div className="pointer-events-none absolute inset-0" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px)', backgroundSize: '24px 24px' }} />
                 <div className="relative">
-                  <span className="inline-flex items-center gap-2 rounded-md border border-[#c9a24b]/60 bg-black/25 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#e8c46a]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#e8c46a]" /> North Zone Meet
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#d97706]/40 bg-[#d97706]/15 px-4 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#fbbf24]">
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#fbbf24] shadow-[0_0_8px_#fbbf24]" /> North Zone Meet
                   </span>
                   <h2 className="mt-4 text-[clamp(26px,4.5vw,40px)] font-extrabold leading-none tracking-wide">VC MEET 2027</h2>
-                  <div className="mx-auto my-3 h-px w-28 bg-white/25" />
-                  <p className="text-[12.5px] font-medium tracking-wide text-white/85">Vice Chancellors&rsquo; Meet &middot; AIU North Zone</p>
+                  <div className="mx-auto mt-4 h-px w-[78%] bg-[linear-gradient(90deg,transparent,rgba(217,119,6,0.7),transparent)]" />
+                  <p className="mt-4 text-[12.5px] font-medium tracking-wide text-white/85">Vice Chancellors&rsquo; Meet &middot; AIU North Zone</p>
                 </div>
               </div>
 
@@ -117,19 +116,19 @@ export default function Register() {
               <div className="mt-4 grid grid-cols-2 gap-3 px-5">
                 <div className="rounded-lg border border-gray-200 bg-white p-3.5 shadow-sm">
                   <div className="flex items-center gap-2">
-                    <span className="grid h-7 w-7 place-items-center rounded-md bg-[#eaf1fb]"><CalendarDays size={15} className="text-[#2f6fb3]" /></span>
+                    <span className="grid h-7 w-7 place-items-center rounded-md bg-[#eff6ff]"><CalendarDays size={15} className="text-[#3b82f6]" /></span>
                     <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-gray-400">Event Schedule</div>
                   </div>
                   <div className="mt-2 text-[13.5px] font-bold text-[#1d2430]">{REGISTRATION.schedule}</div>
-                  <div className="text-[11px] text-[#2f6fb3]">{REGISTRATION.scheduleTime}</div>
+                  <div className="text-[11px] text-[#3b82f6]">{REGISTRATION.scheduleTime}</div>
                 </div>
                 <div className="rounded-lg border border-gray-200 bg-white p-3.5 shadow-sm">
                   <div className="flex items-center gap-2">
-                    <span className="grid h-7 w-7 place-items-center rounded-md bg-[#fdecec]"><Clock size={15} className="text-[#d9534f]" /></span>
+                    <span className="grid h-7 w-7 place-items-center rounded-md bg-[#fef2f2]"><Clock size={15} className="text-[#ef4444]" /></span>
                     <div className="text-[9.5px] font-semibold uppercase tracking-[0.08em] text-gray-400">Registration Window</div>
                   </div>
                   <div className="mt-2 text-[13.5px] font-bold text-[#1d2430]">{REGISTRATION.window}</div>
-                  <div className="text-[11px] font-semibold text-[#d9534f]">Hurry Up! Register Now</div>
+                  <div className="text-[11px] font-semibold text-[#ef4444]">Hurry Up! Register Now</div>
                 </div>
               </div>
 
@@ -138,9 +137,9 @@ export default function Register() {
                 <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#1d2430]">Registration Structure</div>
                 <div className="mt-3 space-y-2.5">
                   {REGISTRATION.categories.map((c) => (
-                    <div key={c.id} className="flex items-center justify-between rounded-md border border-gray-100 border-l-[3px] border-l-[#e0a84b] bg-[#faf9f6] px-5 py-3.5">
+                    <div key={c.id} className="flex items-center justify-between rounded-lg border border-[#cbd5e1] border-l-[4px] border-l-[#d97706] bg-[#f8fafc] px-5 py-3.5">
                       <span className="text-[13.5px] font-medium text-[#1d2430]">{c.label}</span>
-                      <span className="text-[16px] font-bold text-[#1a9c57]">{c.fee}</span>
+                      <span className="text-[16px] font-bold text-[#059669]">{c.fee}</span>
                     </div>
                   ))}
                 </div>
@@ -149,8 +148,8 @@ export default function Register() {
               {/* event scope */}
               <div className="px-6 pt-6">
                 <div className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#1d2430]">Event Scope</div>
-                <div className="mt-3 rounded-lg bg-[#f4effb] p-5">
-                  <div className="flex items-center gap-2 text-[#7c4ddb]">
+                <div className="mt-3 rounded-xl border border-[#e9d5ff] bg-[#faf5ff] p-5">
+                  <div className="flex items-center gap-2 text-[#9333ea]">
                     <Users size={16} />
                     <span className="text-[13px] font-bold">Target Audience</span>
                   </div>
@@ -164,10 +163,10 @@ export default function Register() {
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {OFFICERS.slice(0, 2).map((o, i) => (
                     <div key={i} className="flex items-center gap-2.5 rounded-lg border border-gray-200 bg-white p-2.5">
-                      <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#f3e9d0] text-[12px] font-bold text-[#b08b3e]">{initials(o.name)}</span>
+                      <span className="grid h-9 w-9 flex-shrink-0 place-items-center rounded-full bg-[#fef3c7] text-[12px] font-bold text-[#b45309]">{initials(o.name)}</span>
                       <div className="min-w-0">
                         <div className="truncate text-[12.5px] font-bold text-[#1d2430]">{o.name}</div>
-                        <a href={`tel:${o.phone.replace(/\s/g, '')}`} className="flex items-center gap-1 text-[11px] text-[#2f6fb3]"><Phone size={10} /> {o.phone}</a>
+                        <a href={`tel:${o.phone.replace(/\s/g, '')}`} className="flex items-center gap-1 text-[11px] text-[#3b82f6]"><Phone size={10} /> {o.phone}</a>
                       </div>
                     </div>
                   ))}
@@ -247,7 +246,7 @@ export default function Register() {
               <label className="mt-5 flex cursor-pointer items-start gap-2.5">
                 <input type="checkbox" checked={d.consent} onChange={(e) => set('consent', e.target.checked)} className="mt-0.5 h-4 w-4 accent-[#2f6fb3]" />
                 <span className="text-[12.5px] leading-relaxed text-[#c0392b]">
-                  I confirm that I have verified the details and they are correct for registration and records.
+                  I confirm that I have verified the details and they are correct for future registration and payment tracking.
                 </span>
               </label>
               {errors.consent && <p className="mt-1 text-[12px] text-red-500">{errors.consent}</p>}

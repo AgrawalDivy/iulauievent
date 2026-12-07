@@ -63,7 +63,7 @@ export default function Hero() {
             <h1 className="font-display text-[clamp(38px,7.5vw,112px)] font-extrabold uppercase leading-[0.92] tracking-[-0.03em] text-white [text-shadow:-14px_0_28px_rgba(255,255,255,0.2),14px_0_28px_rgba(255,255,255,0.2),0_0_40px_rgba(255,255,255,0.1),0_4px_30px_rgba(0,0,0,0.65),0_1px_3px_rgba(0,0,0,0.5)]">
               Vice Chancellor&rsquo;s
               <br />
-              <em className="inline-block text-[0.82em] font-extrabold normal-case not-italic text-gold-bright [text-shadow:0_4px_30px_rgba(0,0,0,0.6)]">
+              <em className="inline-block text-[0.82em] font-extrabold normal-case not-italic text-[#e6b42c] [text-shadow:0_4px_30px_rgba(0,0,0,0.6)]">
                 Meet 2026&ndash;27
               </em>
             </h1>

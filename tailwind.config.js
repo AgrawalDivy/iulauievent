@@ -14,7 +14,7 @@ export default {
           soft: '#DCBB6A',
           bright: '#F5CE6B',
         },
-        paper: '#F5F2EA',
+        paper: '#F6F7F9',
         card: '#FBFAF5',
         ink: '#15233D',
         muted: '#5E6A7E',

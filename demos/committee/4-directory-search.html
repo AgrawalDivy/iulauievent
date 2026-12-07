@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Committee · Searchable Directory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{--navy:#0c1f3f;--navy2:#06142c;--gold:#c29a45;--gold-bright:#f5ce6b;--pearl:#f6f7f9;--ink:#15233d;--muted:#5e6a7e;--hair:rgba(14,42,82,.14);}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,sans-serif;background:var(--pearl);color:var(--ink)}
+  .back{position:fixed;top:18px;left:18px;z-index:60;font-size:13px;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--hair);padding:8px 14px;border-radius:999px}
+  .wrap{max-width:1040px;margin:0 auto;padding:70px 24px 80px}
+  .label{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  h1{font-family:Fraunces,serif;font-weight:500;font-size:clamp(26px,4vw,42px);color:var(--navy);margin-top:8px}
+
+  .controls{margin-top:26px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .search{position:relative;flex:1;min-width:240px}
+  .search input{width:100%;padding:13px 16px 13px 42px;border:1px solid var(--hair);border-radius:10px;font:inherit;font-size:15px;background:#fff;outline:none}
+  .search input:focus{border-color:var(--navy)}
+  .search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chips button{font:inherit;cursor:pointer;background:#fff;border:1px solid var(--hair);color:var(--muted);font-size:12.5px;font-weight:600;padding:9px 15px;border-radius:999px;transition:.2s}
+  .chips button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .count{margin-top:16px;font-size:13px;color:var(--muted)}
+
+  .grid{margin-top:16px;display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:720px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--hair);border-radius:14px;padding:22px;text-align:center;transition:.2s}
+  .card:hover{box-shadow:0 20px 44px rgba(14,42,82,.1);transform:translateY(-3px)}
+  .av{margin:0 auto;width:92px;aspect-ratio:1;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy2));display:grid;place-items:center;color:var(--gold-bright);font-family:Fraunces,serif;font-size:26px}
+  .role{margin-top:14px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+  .nm{margin-top:6px;font-family:Fraunces,serif;font-size:20px;color:var(--navy)}
+  .org{margin-top:3px;font-size:12.5px;color:var(--muted)}
+  .links{margin-top:16px;border-top:1px solid var(--hair);padding-top:14px;display:grid;gap:8px;font-size:13.5px}
+  .links a{display:inline-flex;gap:8px;align-items:center;justify-content:center;color:var(--ink);text-decoration:none}
+  .links a:hover{color:var(--navy)}
+  .links .g{color:var(--gold)}
+  .vcf{margin-top:14px;display:inline-flex;gap:7px;cursor:pointer;background:var(--navy);color:#fff;border:0;font:inherit;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:10px 16px;border-radius:8px}
+  .vcf:hover{background:#13294f}
+  .empty{text-align:center;color:var(--muted);padding:50px 0;font-size:15px}
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">&larr; Concepts</a>
+  <div class="wrap">
+    <div class="label">Relevant Officers</div>
+    <h1>Who to contact.</h1>
+
+    <div class="controls">
+      <label class="search"><span class="ic">🔍</span><input id="q" type="search" placeholder="Search by name, role or institution…" aria-label="Search officers" /></label>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>No officers match that search.</div>
+  </div>
+
+<script>
+  const ini=n=>n.replace(/^(Prof\.|Dr\.|Mr\.|Ms\.|Mrs\.|Er\.)\s*/i,'').split(' ').filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  const OFFICERS=[
+    {name:"Prof. Furqan Qamar",role:"Host University Vice Chancellor",side:"Integral",org:"Integral University, Lucknow",phone:"+91 98102 45019",email:"vc@iul.ac.in"},
+    {name:"Prof. Mohammed Haris Siddiqui",role:"Host University Nodal Officer",side:"Integral",org:"Registrar, Integral University",phone:"+91 94554 55786",email:"registrar@iul.ac.in"},
+    {name:"Dr. Vijendra Kumar",role:"AIU Nodal Officer",side:"AIU",org:"Association of Indian Universities",phone:"+91 70420 49614",email:"meetings@aiu.ac.in"},
+  ];
+  const FILTERS=["All","Integral","AIU"];
+  let active="All",term="";
+
+  const chips=document.getElementById('chips');
+  FILTERS.forEach(f=>{const b=document.createElement('button');b.textContent=f;if(f==="All")b.classList.add('on');b.onclick=()=>{active=f;[...chips.children].forEach(c=>c.classList.toggle('on',c.textContent===f));render();};chips.appendChild(b);});
+  document.getElementById('q').addEventListener('input',e=>{term=e.target.value.toLowerCase();render();});
+
+  function vcard(o){
+    const v=["BEGIN:VCARD","VERSION:3.0","FN:"+o.name,"ORG:"+o.org,"TITLE:"+o.role,"TEL;TYPE=CELL:"+o.phone.replace(/\s/g,''),"EMAIL:"+o.email,"END:VCARD"].join("\r\n");
+    const url=URL.createObjectURL(new Blob([v],{type:"text/vcard"}));
+    const a=document.createElement('a');a.href=url;a.download=o.name.replace(/[^\w]+/g,'_')+".vcf";a.click();URL.revokeObjectURL(url);
+  }
+  window._vcard=i=>vcard(OFFICERS[i]);
+
+  function render(){
+    const list=OFFICERS.filter(o=>(active==="All"||o.side===active)&&(o.name+o.role+o.org).toLowerCase().includes(term));
+    document.getElementById('count').textContent=list.length+" of "+OFFICERS.length+" officers";
+    document.getElementById('empty').hidden=list.length>0;
+    document.getElementById('grid').innerHTML=list.map(o=>{
+      const i=OFFICERS.indexOf(o);
+      return '<div class="card"><div class="av">'+ini(o.name)+'</div><div class="role">'+o.role+'</div><div class="nm">'+o.name+'</div><div class="org">'+o.org+'</div><div class="links"><a href="tel:'+o.phone.replace(/\s/g,'')+'"><span class="g">📞</span> '+o.phone+'</a><a href="mailto:'+o.email+'"><span class="g">✉</span> '+o.email+'</a></div><button class="vcf" onclick="_vcard('+i+')">⬇ Save contact</button></div>';
+    }).join('');
+  }
+  render();
+</script>
+</body>
+</html>

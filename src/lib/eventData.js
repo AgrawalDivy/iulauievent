@@ -162,9 +162,7 @@ export const REGISTRATION = {
   audience:
     'Designed for Vice Chancellors, Pro-Vice Chancellors, Registrars and senior academic leaders of universities across the North Zone of the Association of Indian Universities.',
   categories: [
-    { id: 'vc', label: 'Vice Chancellor (Delegate)', fee: 'By Invitation', amount: 0, indicative: true },
     { id: 'officer', label: 'University Officer / Faculty', fee: '₹ 2,000', amount: 2000, indicative: true },
-    { id: 'accompanying', label: 'Accompanying Person', fee: '₹ 1,000', amount: 1000, indicative: true },
   ],
 }
 

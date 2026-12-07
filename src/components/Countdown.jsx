@@ -25,7 +25,7 @@ export default function Countdown() {
   const units = ['Days', 'Hours', 'Minutes', 'Seconds']
 
   return (
-    <section className="relative overflow-hidden bg-navy-deep text-white">
+    <section className="relative overflow-hidden bg-[#0c1f3f] text-white">
       {/* gold hairlines + polka motif to match the site */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/35 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
