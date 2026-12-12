@@ -286,7 +286,7 @@ export const PAGES = {
   about: { kicker: 'About', title: 'About the Meet', image: '/assets/campus2.jpg' },
   committee: { kicker: 'Organising Committee', title: 'Committee', image: '/assets/campus1.jpg' },
   dates: { kicker: 'Schedule', title: 'Important Dates', image: '/assets/campus-solar.jpg' },
-  sponsorship: { kicker: 'Partner With Us', title: 'Sponsorship', image: '/assets/campus2.jpg' },
+  sponsorship: { kicker: 'Partner With Us', title: 'Sponsorship', image: '/assets/campus-solar.jpg' },
   venue: { kicker: 'Venue & Travel', title: 'How to Reach', image: '/assets/campus-solar.jpg' },
   contact: { kicker: 'Get in Touch', title: 'Contact', image: '/assets/campus1.jpg' },
 }

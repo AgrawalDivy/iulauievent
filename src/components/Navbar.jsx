@@ -47,7 +47,7 @@ export default function Navbar() {
         scrolled ? 'shadow-[0_6px_24px_rgba(0,0,0,0.3)]' : ''
       } border-b border-white/10`}
     >
-      <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-3 px-5 py-2.5 md:px-8 lg:gap-4 xl:gap-6">
+      <div className="flex w-full items-center justify-between gap-3 px-4 py-2.5 md:px-6 lg:gap-4 xl:gap-6">
         {/* left logo */}
         <Link to="/#top" className="flex flex-shrink-0 items-center">
           <img src="/assets/iul-logo-white.png" alt="Integral University" className="h-9 w-auto md:h-10 xl:h-12" />
