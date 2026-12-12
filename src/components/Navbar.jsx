@@ -47,24 +47,18 @@ export default function Navbar() {
         scrolled ? 'shadow-[0_6px_24px_rgba(0,0,0,0.3)]' : ''
       } border-b border-white/10`}
     >
-      <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-6 px-5 py-2.5 md:px-8">
-        {/* logos left */}
-        <Link to="/#top" className="flex flex-shrink-0 items-center gap-4">
-          <img src="/assets/iul-logo-white.png" alt="Integral University" className="h-10 w-auto md:h-12" />
-          <span className="h-9 w-px bg-white/15" />
-          <img src="/assets/aiu-logo-white.png" alt="Association of Indian Universities" className="h-10 w-auto object-contain md:h-11" />
-          <span className="hidden leading-tight lg:block">
-            <span className="block text-[12px] font-bold tracking-[0.03em] text-white">AIU NORTH ZONE</span>
-            <span className="block text-[10px] uppercase tracking-[0.14em] text-white/55">VC Meet 2026&ndash;27</span>
-          </span>
+      <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-3 px-5 py-2.5 md:px-8 lg:gap-4 xl:gap-6">
+        {/* left logo */}
+        <Link to="/#top" className="flex flex-shrink-0 items-center">
+          <img src="/assets/iul-logo-white.png" alt="Integral University" className="h-9 w-auto md:h-10 xl:h-12" />
         </Link>
 
-        {/* links right */}
-        <div className="hidden items-center gap-1 lg:flex">
+        {/* desktop nav links + register CTA */}
+        <div className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {MENU.map((item) =>
             item.children ? (
               <div key={item.label} className="group relative">
-                <button className="flex items-center gap-1 px-3.5 py-2 text-[14px] font-medium text-white/85 transition group-hover:text-gold">
+                <button className="flex items-center gap-1 whitespace-nowrap px-2.5 py-2 text-[13px] font-medium text-white/85 transition group-hover:text-gold xl:px-3.5 xl:text-[14px]">
                   {item.label}
                   <ChevronDown size={14} className="text-white/60 transition group-hover:rotate-180 group-hover:text-gold" />
                 </button>
@@ -85,7 +79,7 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 to={item.to}
-                className="relative px-3.5 py-2 text-[14px] font-medium text-white/85 transition after:absolute after:inset-x-3.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-gold hover:after:scale-x-100"
+                className="relative whitespace-nowrap px-2.5 py-2 text-[13px] font-medium text-white/85 transition after:absolute after:inset-x-2.5 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:text-gold hover:after:scale-x-100 xl:px-3.5 xl:text-[14px] xl:after:inset-x-3.5"
               >
                 {item.label}
               </Link>
@@ -93,20 +87,30 @@ export default function Navbar() {
           )}
           <Link
             to="/register"
-            className="ml-3 inline-flex items-center gap-2 rounded-sharp bg-[#e6b42c] px-5 py-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-navy-deep transition hover:-translate-y-px hover:bg-[#f0c140]"
+            className="ml-2 inline-flex flex-shrink-0 items-center gap-2 whitespace-nowrap rounded-sharp bg-[#e6b42c] px-4 py-2.5 text-[11.5px] font-bold uppercase tracking-[0.08em] text-navy-deep transition hover:-translate-y-px hover:bg-[#f0c140] xl:ml-3 xl:px-5 xl:text-[12px]"
           >
             Register Pass <ArrowRight size={14} />
           </Link>
         </div>
 
-        {/* mobile toggle */}
-        <button
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-10 w-10 items-center justify-center rounded text-white lg:hidden"
-          aria-label="Menu"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* right logo + mobile toggle */}
+        <div className="flex flex-shrink-0 items-center gap-3">
+          <Link to="/#top" className="flex flex-shrink-0 items-center gap-3">
+            <img src="/assets/aiu-logo-white.png" alt="Association of Indian Universities" className="h-9 w-auto object-contain md:h-10 xl:h-11" />
+            <span className="hidden leading-tight md:block">
+              <span className="block whitespace-nowrap text-[11.5px] font-bold tracking-[0.03em] text-white xl:text-[12px]">AIU NORTH ZONE</span>
+              <span className="block whitespace-nowrap text-[9.5px] uppercase tracking-[0.14em] text-white/55 xl:text-[10px]">VC Meet 2026&ndash;27</span>
+            </span>
+          </Link>
+
+          <button
+            onClick={() => setOpen((v) => !v)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded text-white lg:hidden"
+            aria-label="Menu"
+          >
+            {open ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
       </div>
 
       {/* mobile sheet */}
